@@ -42,7 +42,7 @@ export const convertQuantity = (quantity, fromUnit, toUnit) => {
     return { quantity, unit: fromUnit };
   }
 
-  return { quantity: roundQuantity(converted), unit: toUnit };
+  return { quantity: roundConvertedQuantity(converted, to), unit: toUnit };
 };
 
 const normalizeUnit = (unit) => {
@@ -58,16 +58,48 @@ const normalizeUnit = (unit) => {
   return u;
 };
 
+const roundConvertedQuantity = (num, unit) => {
+  if (unit === 'oz') return roundToQuarterOunce(num);
+  return roundQuantity(num);
+};
+
+// Ounces are shown as bar-friendly fractions (¼, ½, ¾, 1½...)
+// instead of awkward decimals like 0.17 oz. The fraction glyphs are
+// intentionally smaller than the whole number so they read as fractions.
+const roundToQuarterOunce = (num) => {
+  if (!Number.isFinite(num) || num <= 0) return num;
+  return Math.max(0.25, Math.round(num * 4) / 4);
+};
+
 const roundQuantity = (num) => {
   if (num >= 10) return Math.round(num);
   if (num >= 1) return Math.round(num * 10) / 10;
   return Math.round(num * 100) / 100;
 };
 
+const formatOunceQuantity = (quantity) => {
+  const num = typeof quantity === 'number'
+    ? quantity
+    : parseFloat(String(quantity ?? '').replace(',', '.'));
+  if (!Number.isFinite(num)) return String(quantity ?? '');
+  if (num <= 0) return '0';
+
+  const quarters = Math.max(1, Math.round(num * 4));
+  const whole = Math.floor(quarters / 4);
+  const remainder = quarters % 4;
+  if (remainder === 0) return String(whole);
+
+  const fraction = remainder === 1 ? '¼' : remainder === 2 ? '½' : '¾';
+  return whole > 0 ? `${whole}${fraction}` : fraction;
+};
+
 export const formatQuantity = (quantity, unit) => {
   if (!quantity && quantity !== 0) return '';
   const displayUnit = getDisplayUnit(unit);
-  return `${quantity} ${displayUnit}`;
+  const displayQuantity = normalizeUnit(unit) === 'oz'
+    ? formatOunceQuantity(quantity)
+    : String(quantity);
+  return `${displayQuantity} ${displayUnit}`;
 };
 
 const getDisplayUnit = (unit) => {

@@ -71,18 +71,10 @@ const useStyles = makeStyles((c, g, isDark) => ({
     height: s(168),
   },
   shareBtn: {
-    width: s(44),
-    height: s(44),
-    borderRadius: s(22),
-    backgroundColor: c.surfaceOverlay,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: s(8),
-    shadowColor: c.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
+    marginLeft: s(2),
+    padding: s(6),
   },
   infoSection: {
     backgroundColor: c.backgroundGray,
@@ -663,8 +655,8 @@ const DetailScreen = ({ route, navigation }) => {
                 ) : (
                   <Ionicons
                     name={isFavorite ? 'star' : 'star-outline'}
-                    size={26}
-                    color={isFavorite ? c.star : c.starEmpty}
+                    size={24}
+                    color={c.text}
                   />
                 )}
               </TouchableOpacity>
