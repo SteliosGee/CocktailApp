@@ -196,7 +196,7 @@ const FavoritesScreen = ({ navigation }) => {
             {cocktail.image_url ? (
               <Image source={cocktail.image_url} style={{ width: 42, height: 42 }} resizeMode="contain" />
             ) : (
-              <CocktailSvgIcon name={cocktail.name} size={42} />
+              <CocktailSvgIcon name={cocktail.name} icon={cocktail.icon} size={42} />
             )}
             <View style={styles.itemText}>
               <View style={styles.nameRow}>

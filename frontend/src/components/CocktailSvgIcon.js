@@ -2,26 +2,32 @@ import React from 'react';
 import { View, Image } from 'react-native';
 import cocktailMap from './cocktailSvg/cocktailMap';
 
-const GLASS_ICONS = {
-  cocktail: require('../../assets/icons/cocktail.png'),
-  coupe: require('../../assets/icons/coupe.png'),
-  rocks: require('../../assets/icons/rocks.png'),
-  highball: require('../../assets/icons/highball.png'),
-  flute: require('../../assets/icons/flute.png'),
-  wine: require('../../assets/icons/wine.png'),
-  hurricane: require('../../assets/icons/hurricane.png'),
-  copper: require('../../assets/icons/copper.png'),
-  julep: require('../../assets/icons/julep.png'),
-  coffee: require('../../assets/icons/coffee.png'),
-  margarita: require('../../assets/icons/margarita.png'),
-  tiki: require('../../assets/icons/pina-colada.png'),
-};
+export const COCKTAIL_ICONS = [
+  { key: 'cocktail', source: require('../../assets/icons/cocktail.png') },
+  { key: 'coupe', source: require('../../assets/icons/coupe.png') },
+  { key: 'rocks', source: require('../../assets/icons/rocks.png') },
+  { key: 'highball', source: require('../../assets/icons/highball.png') },
+  { key: 'flute', source: require('../../assets/icons/flute.png') },
+  { key: 'wine', source: require('../../assets/icons/wine.png') },
+  { key: 'hurricane', source: require('../../assets/icons/hurricane.png') },
+  { key: 'copper', source: require('../../assets/icons/copper.png') },
+  { key: 'julep', source: require('../../assets/icons/julep.png') },
+  { key: 'coffee', source: require('../../assets/icons/coffee.png') },
+  { key: 'margarita', source: require('../../assets/icons/margarita.png') },
+  { key: 'tiki', source: require('../../assets/icons/pina-colada.png') },
+];
 
-const FALLBACK = require('../../assets/icons/cocktail.png');
+const GLASS_ICONS = COCKTAIL_ICONS.reduce((acc, item) => {
+  acc[item.key] = item.source;
+  return acc;
+}, {});
 
-const CocktailIcon = ({ name, size = 48 }) => {
+const FALLBACK = GLASS_ICONS.cocktail;
+
+const CocktailIcon = ({ name, icon, size = 48 }) => {
   const config = cocktailMap[name] || { glass: 'cocktail' };
-  const source = GLASS_ICONS[config.glass] || FALLBACK;
+  const glassKey = icon || config.glass;
+  const source = GLASS_ICONS[glassKey] || FALLBACK;
 
   return (
     <View style={{

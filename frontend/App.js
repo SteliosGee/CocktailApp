@@ -17,6 +17,7 @@ import ListScreen from './src/screens/ListScreen';
 import DetailScreen from './src/screens/DetailScreen';
 import FavoritesScreen from './src/screens/FavoritesScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
+import CreateCocktailScreen from './src/screens/CreateCocktailScreen';
 import FilterScreen from './src/screens/FilterScreen';
 
 const Tab = createBottomTabNavigator();
@@ -138,6 +139,10 @@ const AppNavigator = () => {
           name="Filter"
           component={FilterScreen}
           options={{ presentation: 'modal' }}
+        />
+        <Stack.Screen
+          name="CreateCocktail"
+          component={CreateCocktailScreen}
         />
       </Stack.Navigator>
       </NavigationContainer>

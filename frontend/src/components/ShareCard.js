@@ -34,6 +34,7 @@ const CARD_PADDING = 20;
 const ShareCard = ({
   width = SHARE_CARD_WIDTH,
   iconName,
+  icon,
   name,
   description,
   baseSpirit,
@@ -67,7 +68,7 @@ const ShareCard = ({
         </View>
 
         <View style={styles.heroIconWrap}>
-          <CocktailSvgIcon name={iconName} size={124} />
+          <CocktailSvgIcon name={iconName} icon={icon} size={124} />
         </View>
       </LinearGradient>
 

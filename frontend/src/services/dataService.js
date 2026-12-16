@@ -1,9 +1,35 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import COCKTAILS from '../data/cocktails';
+import { creationsService } from './creationsService';
 
 const FAVORITES_KEY = 'cocktail_favorites';
 
 let favoritesCache = [];
+
+const findCocktailRecord = (id, customCocktails = []) => {
+  const numId = Number(id);
+  const builtIn = COCKTAILS.find((c) => c.id === numId);
+  if (builtIn) return { cocktail: builtIn, isCustom: false };
+  const custom = customCocktails.find((c) => String(c.id) === String(id));
+  if (custom) return { cocktail: custom, isCustom: true };
+  return null;
+};
+
+const buildCocktailDetails = (cocktail, isCustom) => {
+  const fav = favoritesCache.find((f) => String(f.cocktailId) === String(cocktail.id));
+  return {
+    ...cocktail,
+    is_custom: !!isCustom,
+    is_favorited: !!fav,
+    favorite_id: fav ? fav.id : null,
+    cocktail_ingredients: (cocktail.ingredients || []).map((ing, idx) => ({
+      id: idx,
+      ingredient: { name: ing.name },
+      quantity: ing.quantity,
+      unit: ing.unit,
+    })),
+  };
+};
 
 async function loadFavorites() {
   try {
@@ -75,36 +101,39 @@ export const dataService = {
 
   async getById(id) {
     await loadFavorites();
-    const cocktail = COCKTAILS.find(c => c.id === Number(id));
-    if (!cocktail) throw new Error('Cocktail not found');
-
-    const fav = favoritesCache.find(f => f.cocktailId === cocktail.id);
+    const customs = await creationsService.getAll();
+    const record = findCocktailRecord(id, customs);
+    if (!record) throw new Error('Cocktail not found');
     return {
-      data: {
-        ...cocktail,
-        is_favorited: !!fav,
-        favorite_id: fav ? fav.id : null,
-        cocktail_ingredients: cocktail.ingredients.map((ing, idx) => ({
-          id: idx,
-          ingredient: { name: ing.name },
-          quantity: ing.quantity,
-          unit: ing.unit,
-        })),
-      },
+      data: buildCocktailDetails(record.cocktail, record.isCustom),
     };
   },
 
   async getFavorites() {
     await loadFavorites();
-    const results = favoritesCache.map(fav => {
-      const cocktail = COCKTAILS.find(c => c.id === fav.cocktailId);
-      return {
-        id: fav.id,
-        cocktail: cocktail ? { ...cocktail } : null,
-      };
-    }).filter(f => f.cocktail !== null);
+    const customs = await creationsService.getAll();
+    const results = favoritesCache
+      .map((fav) => {
+        const record = findCocktailRecord(fav.cocktailId, customs);
+        return {
+          id: fav.id,
+          cocktail: record
+            ? { ...record.cocktail, is_custom: record.isCustom, icon: record.cocktail.icon }
+            : null,
+        };
+      })
+      .filter((f) => f.cocktail !== null);
 
     return { data: results };
+  },
+
+  async removeFavoritesForCocktail(cocktailId) {
+    await loadFavorites();
+    const updated = favoritesCache.filter((f) => String(f.cocktailId) !== String(cocktailId));
+    if (updated.length !== favoritesCache.length) {
+      await saveFavorites(updated);
+    }
+    return { data: null };
   },
 
   async addFavorite(cocktailId) {

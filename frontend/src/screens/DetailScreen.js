@@ -528,7 +528,12 @@ const DetailScreen = ({ route, navigation }) => {
   const buildShareText = () => {
     const lines = [tc.name];
     if (tc.description) lines.push(tc.description);
-    if (tc.base_spirit) lines.push('', tc.base_spirit);
+    const shareSpirit = cocktail.is_alcoholic === false
+      ? t('nonAlcoholic')
+      : (tc.base_spirit && !['none', 'n/a'].includes(String(tc.base_spirit).trim().toLowerCase())
+        ? tc.base_spirit
+        : '');
+    if (shareSpirit) lines.push('', shareSpirit);
     if (shareIngredients.length > 0) {
       lines.push('', `${t('ingredients')}:`);
       shareIngredients.forEach((ing) => {
@@ -552,6 +557,23 @@ const DetailScreen = ({ route, navigation }) => {
       }
     } catch {}
     try {
+      if (Platform.OS === 'web' && typeof document !== 'undefined') {
+        const textarea = document.createElement('textarea');
+        textarea.value = message;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (copied) {
+          Alert.alert(t('copied'), t('copiedToClipboard'));
+          return true;
+        }
+      }
+    } catch {}
+    try {
       if (Clipboard && typeof Clipboard.setString === 'function') {
         await Clipboard.setString(message);
         Alert.alert(t('copied'), t('copiedToClipboard'));
@@ -563,13 +585,19 @@ const DetailScreen = ({ route, navigation }) => {
 
   const handleShareText = async () => {
     const message = buildShareText();
+    if (Platform.OS === 'web') {
+      const copied = await copyShareText(message);
+      if (!copied) Alert.alert(t('error'), t('shareUnavailable'));
+      return;
+    }
     try {
       if (RNShare && typeof RNShare.share === 'function') {
         await RNShare.share({ message, title: tc.name });
         return;
       }
     } catch {}
-    await copyShareText(message);
+    const copied = await copyShareText(message);
+    if (!copied) Alert.alert(t('error'), t('shareUnavailable'));
   };
 
   const handleShareImage = async () => {
@@ -621,7 +649,7 @@ const DetailScreen = ({ route, navigation }) => {
               </View>
             ) : (
               <View style={styles.heroIconWrap}>
-                <CocktailSvgIcon name={cocktail.name} size={s(150)} />
+                <CocktailSvgIcon name={cocktail.name} icon={cocktail.icon} size={s(150)} />
               </View>
             )}
           </LinearGradient>
@@ -645,10 +673,12 @@ const DetailScreen = ({ route, navigation }) => {
               </TouchableOpacity>
             </View>
 
-            <Text style={styles.desc}>{tc.description || t('classicFallback')}</Text>
+            {(tc.description || !cocktail.is_custom) && (
+              <Text style={styles.desc}>{tc.description || t('classicFallback')}</Text>
+            )}
 
             <View style={styles.badgeRow}>
-              {cocktail.base_spirit ? (
+              {cocktail.base_spirit && !['none', 'n/a'].includes(String(cocktail.base_spirit).trim().toLowerCase()) ? (
                 <View style={styles.badge}>
                   <Ionicons name="wine" size={14} color={c.primaryDark} />
                   <Text style={styles.badgeText}>{tc.base_spirit}</Text>
@@ -673,22 +703,25 @@ const DetailScreen = ({ route, navigation }) => {
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>{t('ingredients')}</Text>
               <View style={styles.ingredientsGrid}>
-                {cocktail.cocktail_ingredients.map((item, index) => (
-                  <View key={item.id || index} style={styles.ingredientItem}>
-                    <View style={styles.ingredientCard}>
-                      <IngredientIcon name={item.ingredient?.name || item.name} size={s(46)} />
-                      <Text style={styles.ingredientName} numberOfLines={2}>
-                        {language === 'el' ? translateIngredient(item.ingredient?.name || item.name) : (item.ingredient?.name || item.name)}
-                      </Text>
+                {cocktail.cocktail_ingredients.map((item, index) => {
+                  const converted = convertQuantity(item.quantity, item.unit, units);
+                  const qtyLabel = formatQuantity(converted.quantity, converted.unit);
+                  return (
+                    <View key={item.id ?? index} style={styles.ingredientItem}>
+                      <View style={styles.ingredientCard}>
+                        <IngredientIcon name={item.ingredient?.name || item.name} size={s(46)} />
+                        <Text style={styles.ingredientName} numberOfLines={2}>
+                          {language === 'el' ? translateIngredient(item.ingredient?.name || item.name) : (item.ingredient?.name || item.name)}
+                        </Text>
+                      </View>
+                      {!!qtyLabel && (
+                        <View style={styles.qtyBadge}>
+                          <Text style={styles.qtyText}>{qtyLabel}</Text>
+                        </View>
+                      )}
                     </View>
-                    <View style={styles.qtyBadge}>
-                      <Text style={styles.qtyText}>{(() => {
-                        const converted = convertQuantity(item.quantity, item.unit, units);
-                        return formatQuantity(converted.quantity, converted.unit);
-                      })()}</Text>
-                    </View>
-                  </View>
-                ))}
+                  );
+                })}
               </View>
             </View>
           )}
@@ -754,8 +787,9 @@ const DetailScreen = ({ route, navigation }) => {
                     <ShareCard
                       width={getShareCardWidth(width)}
                       iconName={cocktail.name}
+                      icon={cocktail.icon}
                       name={tc.name}
-                      description={tc.description || t('classicFallback')}
+                      description={tc.description || (cocktail.is_custom ? '' : t('classicFallback'))}
                       baseSpirit={cocktail.is_alcoholic === false ? null : tc.base_spirit}
                       isAlcoholic={cocktail.is_alcoholic}
                       preparationTime={cocktail.preparation_time}
