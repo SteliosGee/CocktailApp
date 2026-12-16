@@ -178,7 +178,12 @@ const styles = StyleSheet.create({
     borderRadius: s(2),
   },
   textWrap: {
-    marginTop: s(24),
+    position: 'absolute',
+    top: '50%',
+    marginTop: s(86.5),
+    left: 0,
+    right: 0,
+    alignItems: 'center',
   },
   loadingText: {
     color: 'rgba(255,255,255,0.7)',

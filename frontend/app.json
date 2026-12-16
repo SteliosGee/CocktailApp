@@ -1,11 +1,12 @@
 {
   "expo": {
-    "name": "CocktailApp",
+    "name": "MixLab",
     "slug": "cocktail-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "description": "Browse 100 classic cocktails and zero-proof favourites with ingredients, steps and a personal favourites list.",
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -16,7 +17,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#5BBCBF"
+        "backgroundColor": "#203232"
       },
       "package": "com.steliosgee.cocktailapp",
       "versionCode": 3
@@ -26,12 +27,24 @@
     },
     "plugins": [
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      "expo-sharing",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#2C2C2E",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ]
     ],
     "extra": {
       "eas": {
         "projectId": "d98b1a29-3e0a-4142-89b2-02b887f95f9e"
-      }
+      },
+      "privacyPolicy": "https://tangerine-caramel-ab171d.netlify.app"
     }
   }
 }

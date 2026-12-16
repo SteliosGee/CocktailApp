@@ -1,26 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, SafeAreaView,
   StatusBar, ActivityIndicator, Alert, Dimensions, Image, Clipboard,
+  Modal, Share as RNShare, Platform, StyleSheet,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Share from 'expo-sharing';
+import * as Sharing from 'expo-sharing';
+import { captureRef } from 'react-native-view-shot';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dataService } from '../services/dataService';
 import { useAuth } from '../context/AppContext';
 import { useTheme, makeStyles } from '../context/ThemeContext';
 import { convertQuantity, formatQuantity } from '../utils/units';
 import IngredientIcon from '../components/IngredientIcon';
 import CocktailSvgIcon from '../components/CocktailSvgIcon';
+import ShareCard, { getShareCardWidth } from '../components/ShareCard';
 import { s } from '../utils/responsive';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translateCocktail } from '../utils/translateCocktail';
 import { translateIngredient } from '../i18n/ingredientTranslations';
 
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 const INGREDIENT_SIZE = (width - s(80)) / 3;
+const WATERMARK_ICON = require('../../assets/watermark-cocktail.png');
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.steliosgee.cocktailapp';
 
-const useStyles = makeStyles((c, g) => ({
+const useStyles = makeStyles((c, g, isDark) => ({
   safeArea: { flex: 1, backgroundColor: c.backgroundGray },
   container: { flex: 1, backgroundColor: c.backgroundGray },
   centered: { alignItems: 'center', justifyContent: 'center' },
@@ -47,34 +53,22 @@ const useStyles = makeStyles((c, g) => ({
   heroSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: s(36),
+    paddingVertical: s(30),
     marginBottom: 0,
   },
   heroIconWrap: {
-    shadowColor: c.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
-  },
-  heroImageWrap: {
-    width: s(140),
-    height: s(140),
-    borderRadius: s(70),
-    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: c.surfaceCard,
-    shadowColor: c.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
+  },
+  heroImageWrap: {
+    width: s(168),
+    height: s(168),
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   heroImage: {
-    width: s(140),
-    height: s(140),
-    borderRadius: s(70),
+    width: s(168),
+    height: s(168),
   },
   shareBtn: {
     width: s(44),
@@ -138,9 +132,25 @@ const useStyles = makeStyles((c, g) => ({
     color: c.primaryDark,
     fontWeight: '600',
   },
+  watermarkWrap: {
+    position: 'absolute',
+    top: s(450),
+    right: -s(46),
+    width: s(250),
+    height: s(250),
+    opacity: isDark ? 0.1 : 0.16,
+    transform: [{ rotate: '10deg' }],
+    zIndex: 0,
+  },
+  watermarkIcon: {
+    width: s(250),
+    height: s(250),
+  },
   section: {
     paddingHorizontal: s(20),
     marginBottom: s(24),
+    position: 'relative',
+    zIndex: 1,
   },
   sectionTitle: {
     fontSize: s(18),
@@ -152,40 +162,54 @@ const useStyles = makeStyles((c, g) => ({
   ingredientsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
+    columnGap: s(14),
+    rowGap: s(18),
+  },
+  ingredientItem: {
+    width: INGREDIENT_SIZE,
+    alignItems: 'center',
   },
   ingredientCard: {
     width: INGREDIENT_SIZE,
+    height: s(94),
     alignItems: 'center',
-    backgroundColor: c.surfaceCard,
-    borderRadius: 14,
-    paddingVertical: s(14),
+    justifyContent: 'center',
+    backgroundColor: c.primary,
+    borderRadius: s(14),
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.35)',
     paddingHorizontal: s(6),
-    marginBottom: s(10),
+    paddingVertical: s(8),
     shadowColor: c.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    elevation: 4,
   },
   ingredientName: {
-    fontSize: s(11),
-    fontWeight: '600',
-    color: c.text,
+    fontSize: s(12),
+    fontWeight: '700',
+    color: c.white,
     textAlign: 'center',
-    marginBottom: s(6),
-    marginTop: 6,
+    marginTop: s(4),
   },
   qtyBadge: {
-    backgroundColor: c.primaryAlpha,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    marginTop: 0,
+    backgroundColor: c.qtyBadge,
+    borderRadius: s(6),
+    paddingHorizontal: s(10),
+    paddingVertical: s(2),
+    shadowColor: c.black,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
   },
   qtyText: {
     fontSize: s(10),
-    color: c.primaryDark,
-    fontWeight: '600',
+    color: c.white,
+    fontWeight: '700',
   },
   stepsContainer: {
     paddingLeft: 4,
@@ -257,6 +281,128 @@ const useStyles = makeStyles((c, g) => ({
     borderRadius: 12,
   },
   retryBtnText: { color: c.white, fontSize: s(14), fontWeight: '600' },
+
+  // Share sheet
+  shareOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    justifyContent: 'flex-end',
+  },
+  shareSheet: {
+    backgroundColor: c.backgroundGray,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    maxHeight: '92%',
+    paddingTop: s(8),
+    shadowColor: c.black,
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 16,
+  },
+  shareHandle: {
+    alignSelf: 'center',
+    width: s(38),
+    height: s(4),
+    borderRadius: s(2),
+    backgroundColor: c.border,
+    marginBottom: s(6),
+  },
+  shareHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: s(20),
+    paddingBottom: s(10),
+  },
+  shareTitle: {
+    fontSize: s(18),
+    fontWeight: '800',
+    color: c.text,
+    letterSpacing: -0.3,
+  },
+  shareClose: {
+    width: s(34),
+    height: s(34),
+    borderRadius: s(17),
+    backgroundColor: c.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: c.borderLight,
+  },
+  sharePreviewScroll: {
+    flexGrow: 0,
+    flexShrink: 1,
+    maxHeight: height * 0.6,
+  },
+  sharePreviewContent: {
+    alignItems: 'center',
+    paddingHorizontal: s(12),
+    paddingTop: s(8),
+    paddingBottom: s(20),
+  },
+  shareCardShadow: {
+    borderRadius: 26,
+    backgroundColor: '#FBF8F3',
+    shadowColor: c.black,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: isDark ? 0.5 : 0.18,
+    shadowRadius: 18,
+    elevation: 8,
+  },
+  shareCardCapture: {
+    borderRadius: 26,
+    overflow: 'hidden',
+  },
+  shareActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: s(10),
+    paddingHorizontal: s(20),
+    paddingTop: s(12),
+    paddingBottom: s(16),
+    borderTopWidth: 1,
+    borderTopColor: c.borderLight,
+    backgroundColor: c.backgroundGray,
+  },
+  sharePrimaryBtn: {
+    flex: 1.25,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: s(7),
+    height: s(50),
+    borderRadius: s(14),
+    backgroundColor: c.primary,
+    shadowColor: c.primaryDark,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.28,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  sharePrimaryBtnText: {
+    color: c.white,
+    fontSize: s(14.5),
+    fontWeight: '700',
+  },
+  shareSecondaryBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: s(6),
+    height: s(50),
+    borderRadius: s(14),
+    backgroundColor: c.surface,
+    borderWidth: 1,
+    borderColor: c.border,
+  },
+  shareSecondaryBtnText: {
+    color: c.text,
+    fontSize: s(13.5),
+    fontWeight: '600',
+  },
 }));
 
 const DetailScreen = ({ route, navigation }) => {
@@ -264,6 +410,7 @@ const DetailScreen = ({ route, navigation }) => {
   const { units } = useAuth();
   const { colors: c, gradients: g, isDark } = useTheme();
   const { t, language } = useLanguage();
+  const insets = useSafeAreaInsets();
   const styles = useStyles();
   const [cocktail, setCocktail] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -271,6 +418,9 @@ const DetailScreen = ({ route, navigation }) => {
   const [favoriteId, setFavoriteId] = useState(null);
   const [toggleLoading, setToggleLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
+  const [shareVisible, setShareVisible] = useState(false);
+  const [sharingImage, setSharingImage] = useState(false);
+  const cardRef = useRef(null);
 
   useEffect(() => { fetchCocktail(); }, [cocktailId]);
 
@@ -319,25 +469,7 @@ const DetailScreen = ({ route, navigation }) => {
       .filter(Boolean);
   };
 
-  const handleShare = async () => {
-    if (!cocktail) return;
-    const ingredients = (cocktail.cocktail_ingredients || cocktail.ingredients || [])
-      .map((ing) => {
-        const name = ing.ingredient?.name || ing.name;
-        const qty = ing.quantity ? `${ing.quantity} ${ing.unit || ''}` : '';
-        return `${name}${qty ? ' ' + qty : ''}`.trim();
-      })
-      .join(', ');
-    const message = `${tc.name}\n${tc.description || ''}\n\nIngredients: ${ingredients}\n\nPreparation:\n${steps.join('\n')}`;
-    try {
-      await Share.shareAsync(message, { dialogTitle: `Share ${tc.name}` });
-    } catch {
-      try {
-        await Clipboard.setString(message);
-        Alert.alert(t('copied'), t('copiedToClipboard'));
-      } catch {}
-    }
-  };
+  const openShare = () => setShareVisible(true);
 
   if (loading) {
     return (
@@ -380,10 +512,96 @@ const DetailScreen = ({ route, navigation }) => {
   const tc = translateCocktail(cocktail, language) || cocktail;
   const steps = parseSteps(tc?.steps);
 
+  const shareIngredients = (cocktail.cocktail_ingredients || []).map((item, index) => {
+    const rawName = item.ingredient?.name || item.name || '';
+    const converted = convertQuantity(item.quantity, item.unit, units);
+    return {
+      key: item.id ?? `${rawName}-${index}`,
+      iconName: rawName,
+      name: language === 'el' ? translateIngredient(rawName) : rawName,
+      qty: item.quantity || item.quantity === 0
+        ? formatQuantity(converted.quantity, converted.unit)
+        : '',
+    };
+  });
+
+  const buildShareText = () => {
+    const lines = [tc.name];
+    if (tc.description) lines.push(tc.description);
+    if (tc.base_spirit) lines.push('', tc.base_spirit);
+    if (shareIngredients.length > 0) {
+      lines.push('', `${t('ingredients')}:`);
+      shareIngredients.forEach((ing) => {
+        lines.push(`• ${ing.qty ? `${ing.qty} ` : ''}${ing.name}`);
+      });
+    }
+    if (steps.length > 0) {
+      lines.push('', `${t('preparation')}:`);
+      steps.forEach((step, index) => lines.push(`${index + 1}. ${step}`));
+    }
+    lines.push('', 'MixLab: Cocktail Recipes', PLAY_STORE_URL);
+    return lines.join('\n');
+  };
+
+  const copyShareText = async (message) => {
+    try {
+      if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(message);
+        Alert.alert(t('copied'), t('copiedToClipboard'));
+        return true;
+      }
+    } catch {}
+    try {
+      if (Clipboard && typeof Clipboard.setString === 'function') {
+        await Clipboard.setString(message);
+        Alert.alert(t('copied'), t('copiedToClipboard'));
+        return true;
+      }
+    } catch {}
+    return false;
+  };
+
+  const handleShareText = async () => {
+    const message = buildShareText();
+    try {
+      if (RNShare && typeof RNShare.share === 'function') {
+        await RNShare.share({ message, title: tc.name });
+        return;
+      }
+    } catch {}
+    await copyShareText(message);
+  };
+
+  const handleShareImage = async () => {
+    if (!cardRef.current || sharingImage) return;
+    setSharingImage(true);
+    try {
+      const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile' });
+      const available = await Sharing.isAvailableAsync();
+      if (!available) {
+        Alert.alert(t('error'), t('shareUnavailable'));
+        return;
+      }
+      await Sharing.shareAsync(uri, {
+        mimeType: 'image/png',
+        UTI: 'public.png',
+        dialogTitle: tc.name,
+      });
+    } catch (e) {
+      Alert.alert(t('error'), t('shareImageFailed'));
+    } finally {
+      setSharingImage(false);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar hidden />
       <View style={styles.container}>
+        <View style={styles.watermarkWrap} pointerEvents="none">
+          <Image source={WATERMARK_ICON} style={styles.watermarkIcon} resizeMode="contain" />
+        </View>
+
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <View style={styles.backBtnBg}>
             <Ionicons name="chevron-back" size={22} color={c.text} />
@@ -399,11 +617,11 @@ const DetailScreen = ({ route, navigation }) => {
           >
             {cocktail.image_url ? (
               <View style={styles.heroImageWrap}>
-                <Image source={{ uri: cocktail.image_url }} style={styles.heroImage} />
+                <Image source={cocktail.image_url} style={styles.heroImage} resizeMode="contain" />
               </View>
             ) : (
               <View style={styles.heroIconWrap}>
-                <CocktailSvgIcon name={cocktail.name} size={90} />
+                <CocktailSvgIcon name={cocktail.name} size={s(150)} />
               </View>
             )}
           </LinearGradient>
@@ -422,7 +640,7 @@ const DetailScreen = ({ route, navigation }) => {
                   />
                 )}
               </TouchableOpacity>
-              <TouchableOpacity onPress={handleShare} style={styles.shareBtn}>
+              <TouchableOpacity onPress={openShare} style={styles.shareBtn} accessibilityLabel={t('shareRecipe')}>
                 <Ionicons name="share-social" size={24} color={c.text} />
               </TouchableOpacity>
             </View>
@@ -456,11 +674,13 @@ const DetailScreen = ({ route, navigation }) => {
               <Text style={styles.sectionTitle}>{t('ingredients')}</Text>
               <View style={styles.ingredientsGrid}>
                 {cocktail.cocktail_ingredients.map((item, index) => (
-                  <View key={item.id || index} style={styles.ingredientCard}>
-                    <IngredientIcon name={item.ingredient?.name || item.name} size={48} />
-                    <Text style={styles.ingredientName} numberOfLines={2}>
-                      {language === 'el' ? translateIngredient(item.ingredient?.name || item.name) : (item.ingredient?.name || item.name)}
-                    </Text>
+                  <View key={item.id || index} style={styles.ingredientItem}>
+                    <View style={styles.ingredientCard}>
+                      <IngredientIcon name={item.ingredient?.name || item.name} size={s(46)} />
+                      <Text style={styles.ingredientName} numberOfLines={2}>
+                        {language === 'el' ? translateIngredient(item.ingredient?.name || item.name) : (item.ingredient?.name || item.name)}
+                      </Text>
+                    </View>
                     <View style={styles.qtyBadge}>
                       <Text style={styles.qtyText}>{(() => {
                         const converted = convertQuantity(item.quantity, item.unit, units);
@@ -496,6 +716,96 @@ const DetailScreen = ({ route, navigation }) => {
 
           <View style={styles.bottomSpacer} />
         </ScrollView>
+
+        <Modal
+          visible={shareVisible}
+          transparent
+          animationType="slide"
+          statusBarTranslucent
+          onRequestClose={() => setShareVisible(false)}
+        >
+          <View style={styles.shareOverlay}>
+            <TouchableOpacity
+              style={StyleSheet.absoluteFill}
+              activeOpacity={1}
+              onPress={() => setShareVisible(false)}
+            />
+            <View style={styles.shareSheet}>
+              <View style={styles.shareHandle} />
+              <View style={styles.shareHeader}>
+                <Text style={styles.shareTitle}>{t('shareRecipe')}</Text>
+                <TouchableOpacity
+                  style={styles.shareClose}
+                  onPress={() => setShareVisible(false)}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Ionicons name="close" size={20} color={c.text} />
+                </TouchableOpacity>
+              </View>
+
+              <ScrollView
+                style={styles.sharePreviewScroll}
+                contentContainerStyle={styles.sharePreviewContent}
+                showsVerticalScrollIndicator={false}
+                bounces={false}
+              >
+                <View style={styles.shareCardShadow}>
+                  <View ref={cardRef} collapsable={false} style={styles.shareCardCapture}>
+                    <ShareCard
+                      width={getShareCardWidth(width)}
+                      iconName={cocktail.name}
+                      name={tc.name}
+                      description={tc.description || t('classicFallback')}
+                      baseSpirit={cocktail.is_alcoholic === false ? null : tc.base_spirit}
+                      isAlcoholic={cocktail.is_alcoholic}
+                      preparationTime={cocktail.preparation_time}
+                      ingredients={shareIngredients}
+                      steps={steps}
+                      labels={{
+                        recipeTag: t('cardRecipeTag'),
+                        ingredients: t('ingredients'),
+                        preparation: t('preparation'),
+                        min: t('min'),
+                        items: t('items'),
+                        nonAlcoholic: t('nonAlcoholic'),
+                        footer: t('cardFooter'),
+                      }}
+                    />
+                  </View>
+                </View>
+              </ScrollView>
+
+              <View style={[styles.shareActions, { paddingBottom: Math.max(insets.bottom, s(16)) }]}>
+                <TouchableOpacity
+                  style={styles.sharePrimaryBtn}
+                  onPress={handleShareImage}
+                  disabled={sharingImage}
+                  activeOpacity={0.85}
+                >
+                  {sharingImage ? (
+                    <ActivityIndicator size="small" color={c.white} />
+                  ) : (
+                    <Ionicons name="image-outline" size={18} color={c.white} />
+                  )}
+                  <Text style={styles.sharePrimaryBtnText} numberOfLines={1}>
+                    {sharingImage ? t('preparingImage') : t('shareImage')}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.shareSecondaryBtn}
+                  onPress={handleShareText}
+                  disabled={sharingImage}
+                  activeOpacity={0.85}
+                >
+                  <Ionicons name="document-text-outline" size={17} color={c.text} />
+                  <Text style={styles.shareSecondaryBtnText} numberOfLines={1}>
+                    {t('shareText')}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
       </View>
     </SafeAreaView>
   );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
-  View, Text, FlatList, SafeAreaView, StatusBar,
+  View, Text, FlatList, SafeAreaView, StatusBar, Image,
   TouchableOpacity, TextInput, ActivityIndicator, RefreshControl, Animated,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -294,7 +294,11 @@ const ListScreen = ({ navigation }) => {
           activeOpacity={0.7}
         >
           <View style={styles.itemLeft}>
-            <CocktailSvgIcon name={item.name} size={42} />
+            {item.image_url ? (
+              <Image source={item.image_url} style={{ width: 42, height: 42 }} resizeMode="contain" />
+            ) : (
+              <CocktailSvgIcon name={item.name} size={42} />
+            )}
             <View style={styles.itemText}>
               <View style={styles.nameRow}>
                 <Text style={styles.itemName} numberOfLines={1}>{tc.name}</Text>

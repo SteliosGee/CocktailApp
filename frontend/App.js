@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, StatusBar, Pressable } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -20,6 +21,10 @@ import FilterScreen from './src/screens/FilterScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
+
+// Keep the native splash (same dark background + glass as LoadingScreen) visible
+// until React has rendered its first frame, so there is no unstyled gap.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const TabIcon = ({ name, focused, color, size, gradient }) => {
   const iconName = focused ? name : `${name}-outline`;
@@ -145,6 +150,7 @@ export default function App() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    SplashScreen.hideAsync().catch(() => {});
     const timer = setTimeout(() => setReady(true), 2200);
     return () => clearTimeout(timer);
   }, []);

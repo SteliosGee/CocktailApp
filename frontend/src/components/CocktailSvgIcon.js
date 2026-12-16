@@ -7,12 +7,14 @@ const GLASS_ICONS = {
   coupe: require('../../assets/icons/coupe.png'),
   rocks: require('../../assets/icons/rocks.png'),
   highball: require('../../assets/icons/highball.png'),
-  flute: require('../../assets/icons/champagne.png'),
+  flute: require('../../assets/icons/flute.png'),
   wine: require('../../assets/icons/wine.png'),
-  hurricane: require('../../assets/icons/cocktail.png'),
-  copper: require('../../assets/icons/cocktail.png'),
-  julep: require('../../assets/icons/rocks.png'),
-  coffee: require('../../assets/icons/cocktail.png'),
+  hurricane: require('../../assets/icons/hurricane.png'),
+  copper: require('../../assets/icons/copper.png'),
+  julep: require('../../assets/icons/julep.png'),
+  coffee: require('../../assets/icons/coffee.png'),
+  margarita: require('../../assets/icons/margarita.png'),
+  tiki: require('../../assets/icons/pina-colada.png'),
 };
 
 const FALLBACK = require('../../assets/icons/cocktail.png');

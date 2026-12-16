@@ -11,6 +11,16 @@ const en = {
   copied: 'Copied!',
   copiedToClipboard: 'Copied to clipboard.',
 
+  // Share
+  shareRecipe: 'Share recipe',
+  shareImage: 'Share image',
+  preparingImage: 'Preparing image...',
+  shareText: 'Share as text',
+  shareUnavailable: 'Sharing is not available on this device.',
+  shareImageFailed: 'Could not create the share image. Try sharing as text instead.',
+  cardRecipeTag: 'COCKTAIL RECIPE',
+  cardFooter: 'More recipes on Google Play',
+
   // Greetings
   goodMorning: 'Good morning',
   goodAfternoon: 'Good afternoon',

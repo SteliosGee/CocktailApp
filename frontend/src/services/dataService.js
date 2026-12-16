@@ -100,13 +100,7 @@ export const dataService = {
       const cocktail = COCKTAILS.find(c => c.id === fav.cocktailId);
       return {
         id: fav.id,
-        cocktail: cocktail ? {
-          id: cocktail.id,
-          name: cocktail.name,
-          description: cocktail.description,
-          base_spirit: cocktail.base_spirit,
-          emoji: cocktail.emoji,
-        } : null,
+        cocktail: cocktail ? { ...cocktail } : null,
       };
     }).filter(f => f.cocktail !== null);
 

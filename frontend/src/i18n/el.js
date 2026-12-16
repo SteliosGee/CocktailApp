@@ -11,6 +11,16 @@ const el = {
   copied: 'Αντιγράφηκε!',
   copiedToClipboard: 'Αντιγράφηκε στο πρόχειρο.',
 
+  // Share
+  shareRecipe: 'Κοινοποίηση συνταγής',
+  shareImage: 'Κοινοποίηση εικόνας',
+  preparingImage: 'Δημιουργία εικόνας...',
+  shareText: 'Κοινοποίηση κειμένου',
+  shareUnavailable: 'Η κοινοποίηση δεν είναι διαθέσιμη σε αυτή τη συσκευή.',
+  shareImageFailed: 'Δεν ήταν δυνατή η δημιουργία της εικόνας. Δοκιμάστε κοινοποίηση κειμένου.',
+  cardRecipeTag: 'ΣΥΝΤΑΓΗ ΚΟΚΤΕΙΛ',
+  cardFooter: 'Περισσότερες συνταγές στο Google Play',
+
   // Greetings
   goodMorning: 'Καλημέρα',
   goodAfternoon: 'Καλησπέρα',
