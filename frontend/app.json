@@ -2,7 +2,7 @@
   "expo": {
     "name": "MixLab",
     "slug": "cocktail-app",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -20,7 +20,7 @@
         "backgroundColor": "#203232"
       },
       "package": "com.steliosgee.cocktailapp",
-      "versionCode": 3
+      "versionCode": 8
     },
     "web": {
       "favicon": "./assets/favicon.png"

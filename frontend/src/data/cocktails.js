@@ -8,7 +8,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Brandy',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with freshly grated nutmeg.',
+    steps: '1. Pour all ingredients into a shaker with ice.\n2. Shake well and strain into a chilled cocktail glass.\n3. Garnish with freshly grated nutmeg.',
     ingredients: [
       { name: 'Cognac', quantity: '30', unit: 'ml' },
       { name: 'Creme de Cacao', quantity: '30', unit: 'ml' },
@@ -24,11 +24,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Campari',
     preparation_time: 3,
-    steps: '1. Add Campari and sweet vermouth to an ice-filled glass.\n2. Top with soda water.\n3. Stir gently to combine.\n4. Garnish with a slice of orange or olive.',
+    steps: '1. Mix the Campari and sweet vermouth directly in an old fashioned glass filled with ice.\n2. Add a splash of soda water and stir gently.\n3. Garnish with half an orange slice and a lemon zest.',
     ingredients: [
       { name: 'Campari', quantity: '30', unit: 'ml' },
       { name: 'Sweet Vermouth', quantity: '30', unit: 'ml' },
-      { name: 'Soda Water', quantity: '120', unit: 'ml' }
+      { name: 'Soda Water', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -40,7 +40,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake vigorously until well chilled.\n3. Strain into a chilled cocktail glass.\n4. Serve without garnish.',
+    steps: '1. Pour all ingredients into a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.',
     ingredients: [
       { name: 'Gin', quantity: '30', unit: 'ml' },
       { name: 'Apricot Brandy', quantity: '30', unit: 'ml' },
@@ -56,12 +56,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry if desired.',
+    steps: '1. Add all ingredients to a shaker with cracked ice.\n2. Shake well and strain into a chilled cocktail glass.\n3. Garnish with a maraschino cherry if desired.',
     ingredients: [
       { name: 'Gin', quantity: '45', unit: 'ml' },
       { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Creme de Violette', quantity: '7.5', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' }
+      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
+      { name: 'Creme de Violette', quantity: '5', unit: 'ml' }
     ]
   },
   {
@@ -73,12 +73,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon twist if desired.',
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well and strain into a chilled cocktail glass.',
     ingredients: [
       { name: 'White Rum', quantity: '30', unit: 'ml' },
       { name: 'Cognac', quantity: '30', unit: 'ml' },
       { name: 'Triple Sec', quantity: '30', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' }
+      { name: 'Lemon Juice', quantity: '20', unit: 'ml' }
     ]
   },
   {
@@ -90,7 +90,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a rocks glass with a large ice cube.\n4. Garnish with an orange peel.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with an orange zest.',
     ingredients: [
       { name: 'Bourbon', quantity: '45', unit: 'ml' },
       { name: 'Campari', quantity: '30', unit: 'ml' },
@@ -106,31 +106,31 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Brandy',
     preparation_time: 5,
-    steps: '1. Rim a cocktail glass with sugar.\n2. Add all ingredients to a shaker with ice.\n3. Shake well until chilled.\n4. Strain into the prepared glass.\n5. Garnish with a long lemon peel.',
+    steps: '1. Rub the rim of a slim cocktail glass with a slice of orange or lemon and dip it in sugar.\n2. Place a long lemon peel around the inside of the prepared glass.\n3. Mix all ingredients with ice in a mixing glass and stir well.\n4. Strain into the prepared glass.',
     ingredients: [
-      { name: 'Cognac', quantity: '45', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
+      { name: 'Cognac', quantity: '52.5', unit: 'ml' },
       { name: 'Maraschino Liqueur', quantity: '7.5', unit: 'ml' },
-      { name: 'Orange Curacao', quantity: '7.5', unit: 'ml' },
-      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' },
-      { name: 'Simple Syrup', quantity: '7.5', unit: 'ml' }
+      { name: 'Orange Curacao', quantity: '5', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '5', unit: 'ml' },
+      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' }
     ]
   },
   {
     id: 8,
     name: 'Casino',
-    description: 'A crisp and citrusy gin cocktail that was created in the early 20th century. It combines gin with maraschino liqueur and citrus juices for a refreshing and balanced drink.',
+    description: 'A crisp, citrusy gin cocktail from the early 20th century. Old Tom gin is shaken with maraschino liqueur, lemon juice and orange bitters for a bright, aromatic drink.',
     emoji: '🎰',
     image_url: require('../../assets/icons/casino.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled rocks glass with ice.\n3. Garnish with a lemon zest and a maraschino cherry.',
     ingredients: [
-      { name: 'Gin', quantity: '45', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Orange Bitters', quantity: '2', unit: 'dashes' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' }
+      { name: 'Old Tom Gin', quantity: '40', unit: 'ml' },
+      { name: 'Maraschino Liqueur', quantity: '10', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '10', unit: 'ml' },
+      { name: 'Orange Bitters', quantity: '2', unit: 'dashes' }
     ]
   },
   {
@@ -142,12 +142,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 5,
-    steps: '1. Add all ingredients to a shaker without ice.\n2. Dry shake vigorously for 10 seconds.\n3. Add ice and shake again until chilled.\n4. Strain into a chilled cocktail glass.\n5. Garnish with a lemon twist.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.\n3. Garnish with fresh raspberries.',
     ingredients: [
       { name: 'Gin', quantity: '45', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
       { name: 'Raspberry Syrup', quantity: '15', unit: 'ml' },
-      { name: 'Egg White', quantity: '1', unit: 'pc' }
+      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
+      { name: 'Egg White', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -159,11 +159,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime wheel if desired.',
+    steps: '1. Add all ingredients to a shaker and stir well to dissolve the sugar.\n2. Add ice and shake until well chilled.\n3. Strain into a chilled cocktail glass.',
     ingredients: [
-      { name: 'White Rum', quantity: '45', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '25', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '15', unit: 'ml' }
+      { name: 'White Rum', quantity: '60', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '20', unit: 'ml' },
+      { name: 'Sugar', quantity: '2', unit: 'tsp' }
     ]
   },
   {
@@ -175,7 +175,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add gin and dry vermouth to a mixing glass with ice.\n2. Stir well for 20-30 seconds.\n3. Strain into a chilled cocktail glass.\n4. Garnish with an olive or lemon twist.',
+    steps: '1. Add gin and dry vermouth to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Squeeze lemon peel oil over the drink or garnish with a green olive if requested.',
     ingredients: [
       { name: 'Gin', quantity: '60', unit: 'ml' },
       { name: 'Dry Vermouth', quantity: '10', unit: 'ml' }
@@ -190,12 +190,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add gin, lemon juice, and sugar to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a highball glass with ice.\n4. Top with soda water.\n5. Garnish with a lemon slice.',
+    steps: '1. Shake all ingredients except the soda water with ice.\n2. Strain into a thin tall tumbler glass without ice.\n3. Top with a splash of soda water.\n4. Garnish with a lemon slice.',
     ingredients: [
-      { name: 'Gin', quantity: '60', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '20', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
-      { name: 'Soda Water', quantity: '60', unit: 'ml' },
+      { name: 'Gin', quantity: '45', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '10', unit: 'ml' },
+      { name: 'Soda Water', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -207,7 +207,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with an orange peel.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with an orange zest.',
     ingredients: [
       { name: 'Gin', quantity: '45', unit: 'ml' },
       { name: 'Sweet Vermouth', quantity: '45', unit: 'ml' },
@@ -217,18 +217,18 @@ const COCKTAILS = [
   {
     id: 14,
     name: 'Tom Collins',
-    description: 'A tall, refreshing cocktail that is essentially a sparkling lemonade with gin. Created in the 19th century, it remains one of the most popular gin-based drinks worldwide.',
+    description: 'A tall, sparkling gin sour and the traditional partner of the John Collins. Made with Old Tom gin, lemon, sugar and soda water, it is crisp, lightly sweet and endlessly refreshing.',
     emoji: '🧃',
     image_url: require('../../assets/icons/tom-collins.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 3,
-    steps: '1. Add gin, lemon juice, and sugar to a Collins glass with ice.\n2. Stir well.\n3. Top with soda water.\n4. Garnish with a lemon slice and cherry.',
+    steps: '1. Pour all ingredients directly into a highball glass filled with ice.\n2. Stir gently to combine.\n3. Garnish with a lemon slice and a maraschino cherry.',
     ingredients: [
-      { name: 'Gin', quantity: '50', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '25', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '20', unit: 'ml' },
-      { name: 'Soda Water', quantity: '90', unit: 'ml' }
+      { name: 'Old Tom Gin', quantity: '45', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Soda Water', quantity: '60', unit: 'ml' }
     ]
   },
   {
@@ -240,12 +240,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime twist if desired.',
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well and strain into a chilled cocktail glass.',
     ingredients: [
-      { name: 'Gin', quantity: '22', unit: 'ml' },
-      { name: 'Green Chartreuse', quantity: '22', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '22', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '22', unit: 'ml' }
+      { name: 'Gin', quantity: '22.5', unit: 'ml' },
+      { name: 'Green Chartreuse', quantity: '22.5', unit: 'ml' },
+      { name: 'Maraschino Liqueur', quantity: '22.5', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '22.5', unit: 'ml' }
     ]
   },
   {
@@ -257,11 +257,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well for 20-30 seconds.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cocktail cherry.',
     ingredients: [
       { name: 'Rye Whiskey', quantity: '50', unit: 'ml' },
       { name: 'Sweet Vermouth', quantity: '20', unit: 'ml' },
-      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' }
+      { name: 'Angostura Bitters', quantity: '1', unit: 'dash' }
     ]
   },
   {
@@ -273,12 +273,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry or lemon twist.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon zest.',
     ingredients: [
       { name: 'Gin', quantity: '45', unit: 'ml' },
-      { name: 'Sweet Vermouth', quantity: '30', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '10', unit: 'ml' }
+      { name: 'Sweet Vermouth', quantity: '45', unit: 'ml' },
+      { name: 'Maraschino Liqueur', quantity: '5', unit: 'ml' },
+      { name: 'Orange Bitters', quantity: '2', unit: 'dashes' }
     ]
   },
   {
@@ -290,30 +290,29 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry if desired.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
       { name: 'White Rum', quantity: '45', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '15', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '5', unit: 'ml' },
-      { name: 'Grenadine', quantity: '10', unit: 'ml' }
+      { name: 'Pineapple Juice', quantity: '45', unit: 'ml' },
+      { name: 'Maraschino Liqueur', quantity: '7.5', unit: 'ml' },
+      { name: 'Grenadine', quantity: '5', unit: 'ml' }
     ]
   },
   {
     id: 19,
     name: 'Monkey Gland',
-    description: 'A fruity and refreshing cocktail from the 1920s that combines gin with orange juice and grenadine. Despite its unusual name, it is a delicious and easy-drinking drink.',
+    description: 'An eccentric 1920s cocktail from Paris that combines gin with orange juice, grenadine and a generous splash of absinthe.',
     emoji: '🐒',
     image_url: require('../../assets/icons/monkey-gland.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 3,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with an orange slice.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
-      { name: 'Gin', quantity: '50', unit: 'ml' },
-      { name: 'Orange Juice', quantity: '25', unit: 'ml' },
-      { name: 'Grenadine', quantity: '5', unit: 'ml' },
-      { name: 'Absinthe', quantity: '5', unit: 'ml' }
+      { name: 'Gin', quantity: '45', unit: 'ml' },
+      { name: 'Orange Juice', quantity: '45', unit: 'ml' },
+      { name: 'Absinthe', quantity: '15', unit: 'ml' },
+      { name: 'Grenadine', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -325,7 +324,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 3,
-    steps: '1. Add all ingredients to a rocks glass with ice.\n2. Stir gently to combine.\n3. Garnish with an orange peel.',
+    steps: '1. Pour all ingredients directly into a chilled old fashioned glass filled with ice.\n2. Stir gently to combine.\n3. Garnish with half an orange slice.',
     ingredients: [
       { name: 'Gin', quantity: '30', unit: 'ml' },
       { name: 'Campari', quantity: '30', unit: 'ml' },
@@ -341,12 +340,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add sugar, bitters, and a splash of water to a rocks glass.\n2. Muddle until sugar dissolves.\n3. Add a large ice cube and whiskey.\n4. Stir gently.\n5. Garnish with an orange peel and cherry.',
+    steps: '1. Place the sugar cube in an old fashioned glass and saturate it with bitters and a few dashes of water.\n2. Muddle until dissolved.\n3. Fill the glass with ice cubes and add the whiskey.\n4. Stir gently and garnish with an orange slice or zest and a cocktail cherry.',
     ingredients: [
-      { name: 'Bourbon', quantity: '50', unit: 'ml' },
-      { name: 'Sugar', quantity: '1', unit: 'tsp' },
+      { name: 'Bourbon', quantity: '45', unit: 'ml' },
+      { name: 'Sugar', quantity: '1', unit: 'cube' },
       { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' },
-      { name: 'Orange Peel', quantity: '1', unit: 'pc' }
+      { name: 'Water', quantity: '3', unit: 'dashes' }
     ]
   },
   {
@@ -358,29 +357,27 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with an orange twist.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
       { name: 'Gin', quantity: '30', unit: 'ml' },
-      { name: 'Apricot Brandy', quantity: '15', unit: 'ml' },
+      { name: 'Apricot Brandy', quantity: '20', unit: 'ml' },
       { name: 'Orange Juice', quantity: '15', unit: 'ml' }
     ]
   },
   {
     id: 23,
-    name: "Planter's Punch",
-    description: 'A tropical rum punch that dates back to the 19th century. It combines dark rum with fruit juices and spices for a refreshing and complex Caribbean-inspired drink.',
+    name: 'Planter\'s Punch',
+    description: 'A Caribbean classic from Jamaica that combines Jamaican rum with lime juice and sugar cane juice, finished with a hint of orange zest. Simple, strong and refreshing.',
     emoji: '🌴',
     image_url: require('../../assets/icons/planter-s-punch.png'),
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a Collins glass with ice.\n4. Top with soda water if desired.\n5. Garnish with a fruit slice.',
+    steps: '1. Pour all ingredients directly into a small tumbler or rocks glass.\n2. Stir and add dilution to taste with water or ice.\n3. Garnish with orange zest.',
     ingredients: [
-      { name: 'Dark Rum', quantity: '45', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '20', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
-      { name: 'Orange Juice', quantity: '15', unit: 'ml' },
-      { name: 'Grenadine', quantity: '10', unit: 'ml' }
+      { name: 'Jamaican Rum', quantity: '45', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Sugar Cane Juice', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -392,11 +389,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Brandy',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake vigorously until well chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with freshly grated nutmeg.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.\n3. Sprinkle with freshly grated nutmeg.',
     ingredients: [
-      { name: 'Cognac', quantity: '15', unit: 'ml' },
-      { name: 'Port', quantity: '45', unit: 'ml' },
-      { name: 'Egg Yolk', quantity: '1', unit: 'pc' }
+      { name: 'Brandy', quantity: '15', unit: 'ml' },
+      { name: 'Tawny Port', quantity: '45', unit: 'ml' },
+      { name: 'Egg Yolk', quantity: '10', unit: 'ml' }
     ]
   },
   {
@@ -408,16 +405,17 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 5,
-    steps: '1. Add all ingredients to a shaker without ice.\n2. Dry shake vigorously for 30 seconds.\n3. Add ice and shake again until very cold.\n4. Strain into a chilled Collins glass.\n5. Top with soda water and serve immediately.',
+    steps: '1. Pour all ingredients except the soda water into a shaker with ice.\n2. Shake well, then double strain back into the shaker.\n3. Shake hard again without ice for about a minute.\n4. Strain into a highball glass and top with soda water.',
     ingredients: [
       { name: 'Gin', quantity: '45', unit: 'ml' },
-      { name: 'Cream', quantity: '30', unit: 'ml' },
-      { name: 'Egg White', quantity: '2', unit: 'pc' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
       { name: 'Lime Juice', quantity: '15', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
-      { name: 'Soda Water', quantity: '60', unit: 'ml' },
-      { name: 'Orange Flower Water', quantity: '3', unit: 'dashes' }
+      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '30', unit: 'ml' },
+      { name: 'Cream', quantity: '60', unit: 'ml' },
+      { name: 'Egg White', quantity: '30', unit: 'ml' },
+      { name: 'Orange Flower Water', quantity: '3', unit: 'dashes' },
+      { name: 'Vanilla Extract', quantity: '2', unit: 'drops' },
+      { name: 'Soda Water', quantity: '60', unit: 'ml' }
     ]
   },
   {
@@ -429,27 +427,27 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Scotch',
     preparation_time: 3,
-    steps: '1. Add Scotch and Drambuie to a rocks glass with ice.\n2. Stir gently to combine.\n3. Garnish with a lemon twist if desired.',
+    steps: '1. Pour all ingredients directly into an old fashioned glass with ice.\n2. Stir gently and garnish with a lemon zest.',
     ingredients: [
       { name: 'Scotch', quantity: '45', unit: 'ml' },
-      { name: 'Drambuie', quantity: '22.5', unit: 'ml' }
+      { name: 'Drambuie', quantity: '25', unit: 'ml' }
     ]
   },
   {
     id: 27,
     name: 'Sazerac',
-    description: 'The official cocktail of New Orleans, dating back to the 1850s. It features rye whiskey with Peychauds bitters and an absinthe rinse for a complex, aromatic flavor.',
+    description: 'The official cocktail of New Orleans, dating back to the 1850s. Traditionally made with cognac (rye whiskey is a popular modern alternative), Peychaud\'s bitters and an absinthe-rinsed glass.',
     emoji: '⚜️',
     image_url: require('../../assets/icons/sazerac.png'),
     is_alcoholic: true,
-    base_spirit: 'Whiskey',
+    base_spirit: 'Cognac',
     preparation_time: 5,
-    steps: '1. Rinse a chilled rocks glass with absinthe.\n2. Add rye whiskey, sugar, and Peychauds bitters to a mixing glass with ice.\n3. Stir well until chilled.\n4. Strain into the prepared glass.\n5. Garnish with a lemon peel.',
+    steps: '1. Rinse a chilled old fashioned glass with the absinthe and set it aside.\n2. Muddle the sugar cube with the Peychaud\'s bitters in a mixing glass.\n3. Add the cognac (or rye whiskey) and ice, then stir until well chilled.\n4. Discard any excess absinthe from the prepared glass, strain the drink into it and garnish with lemon zest.',
     ingredients: [
-      { name: 'Rye Whiskey', quantity: '60', unit: 'ml' },
-      { name: 'Absinthe', quantity: '5', unit: 'ml' },
-      { name: 'Peychauds Bitters', quantity: '2', unit: 'dashes' },
-      { name: 'Simple Syrup', quantity: '7.5', unit: 'ml' }
+      { name: 'Cognac', quantity: '50', unit: 'ml' },
+      { name: 'Absinthe', quantity: '10', unit: 'ml' },
+      { name: 'Sugar', quantity: '1', unit: 'cube' },
+      { name: 'Peychauds Bitters', quantity: '2', unit: 'dashes' }
     ]
   },
   {
@@ -461,7 +459,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Brandy',
     preparation_time: 4,
-    steps: '1. Rim a cocktail glass with sugar.\n2. Add all ingredients to a shaker with ice.\n3. Shake well until chilled.\n4. Strain into the prepared glass.\n5. Garnish with a lemon twist.',
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass (optional: rim the glass with sugar).',
     ingredients: [
       { name: 'Cognac', quantity: '50', unit: 'ml' },
       { name: 'Triple Sec', quantity: '20', unit: 'ml' },
@@ -477,10 +475,10 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Brandy',
     preparation_time: 3,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a rocks glass with ice.\n4. Garnish with a mint sprig if desired.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled martini glass.\n4. Garnish with a mint leaf if desired.',
     ingredients: [
       { name: 'Cognac', quantity: '50', unit: 'ml' },
-      { name: 'Creme de Menthe', quantity: '20', unit: 'ml' }
+      { name: 'White Creme de Menthe', quantity: '20', unit: 'ml' }
     ]
   },
   {
@@ -492,13 +490,13 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry and lemon twist.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled martini glass.\n4. Garnish with a maraschino cherry and lemon zest.',
     ingredients: [
-      { name: 'Gin', quantity: '45', unit: 'ml' },
+      { name: 'Old Tom Gin', quantity: '30', unit: 'ml' },
       { name: 'Dry Vermouth', quantity: '30', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Absinthe', quantity: '2', unit: 'dashes' },
-      { name: 'Orange Peel', quantity: '1', unit: 'pc' }
+      { name: 'Maraschino Liqueur', quantity: '2.5', unit: 'ml' },
+      { name: 'Absinthe', quantity: '1', unit: 'ml' },
+      { name: 'Orange Bitters', quantity: '3', unit: 'dashes' }
     ]
   },
   {
@@ -510,7 +508,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a rocks glass with ice.\n4. Garnish with a cherry and lemon twist.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with orange zest and a maraschino cherry.',
     ingredients: [
       { name: 'Rye Whiskey', quantity: '30', unit: 'ml' },
       { name: 'Cognac', quantity: '30', unit: 'ml' },
@@ -528,27 +526,28 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a rocks glass with ice.\n4. Garnish with a cherry and orange slice.',
+    steps: '1. Pour all ingredients into a shaker with ice and shake well (shake a little harder if using egg white).\n2. Strain into a cobbler glass or an old fashioned glass filled with ice.\n3. Garnish with half an orange slice and a maraschino cherry.',
     ingredients: [
       { name: 'Bourbon', quantity: '45', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '25', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '20', unit: 'ml' }
+      { name: 'Simple Syrup', quantity: '20', unit: 'ml' },
+      { name: 'Egg White', quantity: '15', unit: 'ml' }
     ]
   },
   {
     id: 33,
     name: 'White Lady',
-    description: 'A elegant and citrusy cocktail from the 1920s that combines gin with triple sec and lemon juice. This refined drink is known for its crisp, clean flavor.',
+    description: 'An elegant and citrusy cocktail from the 1920s that combines gin with triple sec and lemon juice. This refined drink is known for its crisp, clean flavor.',
     emoji: '👸',
     image_url: require('../../assets/icons/white-lady.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon twist.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
-      { name: 'Gin', quantity: '50', unit: 'ml' },
-      { name: 'Triple Sec', quantity: '20', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' }
+      { name: 'Gin', quantity: '40', unit: 'ml' },
+      { name: 'Triple Sec', quantity: '30', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '20', unit: 'ml' }
     ]
   },
   {
@@ -560,7 +559,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Prosecco',
     preparation_time: 3,
-    steps: '1. Add peach puree to a chilled champagne flute.\n2. Slowly pour Prosecco over the puree.\n3. Gently stir to combine.\n4. Serve immediately.',
+    steps: '1. Pour the peach puree into a mixing glass with ice and add the Prosecco.\n2. Stir gently and pour into a chilled flute glass.',
     ingredients: [
       { name: 'Prosecco', quantity: '100', unit: 'ml' },
       { name: 'Peach Puree', quantity: '50', unit: 'ml' }
@@ -575,7 +574,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 3,
-    steps: '1. Add vodka and coffee liqueur to a rocks glass with ice.\n2. Stir gently to combine.\n3. Serve without garnish.',
+    steps: '1. Pour the ingredients into an old fashioned glass filled with ice cubes.\n2. Stir gently to combine.',
     ingredients: [
       { name: 'Vodka', quantity: '50', unit: 'ml' },
       { name: 'Coffee Liqueur', quantity: '20', unit: 'ml' }
@@ -590,14 +589,15 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 5,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake briefly to combine.\n3. Strain into a highball glass with ice.\n4. Garnish with celery stalk and lemon wedge.',
+    steps: '1. Stir all ingredients gently in a mixing glass with ice and pour into a rocks glass (or a highball glass over ice if requested).\n2. Garnish with a celery stalk and a lemon wedge.',
     ingredients: [
       { name: 'Vodka', quantity: '45', unit: 'ml' },
       { name: 'Tomato Juice', quantity: '90', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
       { name: 'Worcestershire Sauce', quantity: '2', unit: 'dashes' },
       { name: 'Tabasco', quantity: '1', unit: 'dash' },
-      { name: 'Celery Salt', quantity: '1', unit: 'dash' }
+      { name: 'Celery Salt', quantity: '1', unit: 'dash' },
+      { name: 'Black Pepper', quantity: '1', unit: 'pinch' }
     ]
   },
   {
@@ -609,7 +609,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Cachaca',
     preparation_time: 3,
-    steps: '1. Add lime and sugar to a rocks glass.\n2. Muddle until lime releases its juice.\n3. Add cachaça and ice.\n4. Stir gently to combine.',
+    steps: '1. Place the lime wedges and sugar into a double old fashioned glass and muddle gently.\n2. Fill the glass with cracked ice and add the cachaça.\n3. Stir gently to combine all ingredients.',
     ingredients: [
       { name: 'Cachaca', quantity: '60', unit: 'ml' },
       { name: 'Lime', quantity: '1', unit: 'pc' },
@@ -619,33 +619,34 @@ const COCKTAILS = [
   {
     id: 38,
     name: 'Champagne Cocktail',
-    description: 'An elegant and festive cocktail that combines Champagne with a sugar cube and Angostura bitters. This classic drink is perfect for celebrations and special occasions.',
+    description: 'An elegant and festive cocktail that combines Champagne with cognac, a sugar cube, Angostura bitters and a touch of Grand Marnier. Perfect for celebrations and special occasions.',
     emoji: '🥂',
     image_url: require('../../assets/icons/champagne-cocktail.png'),
     is_alcoholic: true,
     base_spirit: 'Champagne',
     preparation_time: 3,
-    steps: '1. Place a sugar cube in a champagne flute.\n2. Add Angostura bitters to the sugar cube.\n3. Slowly pour chilled Champagne over the sugar.\n4. Garnish with a lemon twist.',
+    steps: '1. Place the sugar cube with the bitters in a large Champagne glass and add the cognac.\n2. Pour the chilled Champagne gently over the sugar.\n3. Garnish with orange zest and a maraschino cherry.',
     ingredients: [
       { name: 'Champagne', quantity: '90', unit: 'ml' },
       { name: 'Cognac', quantity: '10', unit: 'ml' },
-      { name: 'Sugar', quantity: '1', unit: 'cube' },
-      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' }
+      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' },
+      { name: 'Grand Marnier', quantity: '5', unit: 'ml' },
+      { name: 'Sugar', quantity: '1', unit: 'cube' }
     ]
   },
   {
     id: 39,
     name: 'Corpse Reviver #2',
-    description: 'A classic "hair of the dog" cocktail from the 1930s. It combines gin with triple sec, Lillet Blanc, and lemon juice for a refreshing, slightly bitter drink.',
+    description: 'A classic "hair of the dog" cocktail from the 1930s. It combines gin with Cointreau, Lillet Blanc and lemon juice, with a hint of absinthe for a refreshing, slightly bitter drink.',
     emoji: '💀',
     image_url: require('../../assets/icons/corpse-reviver-2.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon twist.',
+    steps: '1. Pour all ingredients into a shaker with ice.\n2. Shake well and strain into a chilled cocktail glass.\n3. Garnish with an orange zest.',
     ingredients: [
       { name: 'Gin', quantity: '30', unit: 'ml' },
-      { name: 'Triple Sec', quantity: '30', unit: 'ml' },
+      { name: 'Cointreau', quantity: '30', unit: 'ml' },
       { name: 'Lillet Blanc', quantity: '30', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
       { name: 'Absinthe', quantity: '1', unit: 'dash' }
@@ -654,18 +655,18 @@ const COCKTAILS = [
   {
     id: 40,
     name: 'Cosmopolitan',
-    description: 'A stylish and popular cocktail from the 1990s that combines vodka with triple sec, cranberry juice, and lime juice. This pink drink is both sweet and tart.',
+    description: 'A stylish and popular cocktail from the 1990s that combines citron vodka with Cointreau, cranberry juice and lime juice. This pink drink is both sweet and tart.',
     emoji: '💄',
     image_url: require('../../assets/icons/cosmopolitan.png'),
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime twist or orange peel.',
+    steps: '1. Add all ingredients to a shaker filled with ice.\n2. Shake well and strain into a large cocktail glass.\n3. Garnish with a lemon twist.',
     ingredients: [
-      { name: 'Vodka', quantity: '40', unit: 'ml' },
-      { name: 'Triple Sec', quantity: '15', unit: 'ml' },
-      { name: 'Cranberry Juice', quantity: '30', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '15', unit: 'ml' }
+      { name: 'Citron Vodka', quantity: '40', unit: 'ml' },
+      { name: 'Cointreau', quantity: '15', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Cranberry Juice', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -677,11 +678,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 3,
-    steps: '1. Add lime and simple syrup to a Collins glass.\n2. Muddle to release lime juice.\n3. Add rum and ice.\n4. Top with Coca-Cola.\n5. Stir gently to combine.',
+    steps: '1. Build all ingredients in a highball glass filled with ice.\n2. Stir gently and garnish with a lime wedge.',
     ingredients: [
       { name: 'White Rum', quantity: '50', unit: 'ml' },
-      { name: 'Coca-Cola', quantity: '120', unit: 'ml' },
-      { name: 'Lime', quantity: '1', unit: 'pc' }
+      { name: 'Cola', quantity: '120', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '10', unit: 'ml' }
     ]
   },
   {
@@ -693,7 +694,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add gin, lemon juice, and sugar to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a champagne flute.\n4. Top with Champagne.\n5. Garnish with a lemon twist.',
+    steps: '1. Pour all ingredients except the Champagne into a shaker with ice.\n2. Shake well and strain into a Champagne flute.\n3. Top up with Champagne and stir gently.',
     ingredients: [
       { name: 'Gin', quantity: '30', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
@@ -742,10 +743,10 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Creme de Menthe',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with freshly grated nutmeg or mint leaf.',
+    steps: '1. Pour all ingredients into a shaker filled with ice.\n2. Shake briskly and strain into a chilled cocktail glass.\n3. Garnish with a mint leaf if desired.',
     ingredients: [
-      { name: 'Creme de Menthe', quantity: '20', unit: 'ml' },
-      { name: 'Creme de Cacao', quantity: '20', unit: 'ml' },
+      { name: 'White Creme de Cacao', quantity: '20', unit: 'ml' },
+      { name: 'Green Creme de Menthe', quantity: '20', unit: 'ml' },
       { name: 'Cream', quantity: '20', unit: 'ml' }
     ]
   },
@@ -758,24 +759,24 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime wheel.',
+    steps: '1. Pour all ingredients into a shaker with ice.\n2. Shake well and strain into a large cocktail glass.',
     ingredients: [
       { name: 'White Rum', quantity: '60', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
       { name: 'Grapefruit Juice', quantity: '40', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' }
+      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' }
     ]
   },
   {
     id: 47,
-    name: "Horse's Neck",
-    description: 'A simple and refreshing highball cocktail that combines brandy with ginger ale. This classic drink is perfect for casual occasions and easy to prepare.',
+    name: 'Horse\'s Neck',
+    description: 'A simple and refreshing highball cocktail that combines cognac with ginger ale and a hint of Angostura bitters. This classic drink is easy to prepare and perfect for casual occasions.',
     emoji: '🐴',
     image_url: require('../../assets/icons/horse-s-neck.png'),
     is_alcoholic: true,
     base_spirit: 'Brandy',
     preparation_time: 3,
-    steps: '1. Add brandy to a Collins glass with ice.\n2. Top with ginger ale.\n3. Stir gently.\n4. Garnish with a long lemon peel.',
+    steps: '1. Pour the cognac and ginger ale directly into a highball glass with ice.\n2. Stir gently and add a dash of Angostura bitters if preferred.\n3. Garnish with the rind of one lemon spiral.',
     ingredients: [
       { name: 'Cognac', quantity: '40', unit: 'ml' },
       { name: 'Ginger Ale', quantity: '120', unit: 'ml' },
@@ -791,7 +792,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Irish Whiskey',
     preparation_time: 5,
-    steps: '1. Warm a coffee mug with hot water.\n2. Add Irish whiskey and sugar.\n3. Fill with hot coffee and stir.\n4. Float whipped cream on top.\n5. Do not stir the cream.',
+    steps: '1. Pour hot black coffee into a preheated Irish coffee glass.\n2. Add the Irish whiskey and sugar and stir until dissolved.\n3. Pour chilled fresh cream carefully over the back of a spoon held just above the surface so it floats on top.',
     ingredients: [
       { name: 'Irish Whiskey', quantity: '50', unit: 'ml' },
       { name: 'Hot Coffee', quantity: '120', unit: 'ml' },
@@ -808,7 +809,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'White Wine',
     preparation_time: 3,
-    steps: '1. Add crème de cassis to a wine glass.\n2. Top with chilled white wine.\n3. Stir gently to combine.\n4. Serve without garnish.',
+    steps: '1. Pour the crème de cassis into a wine glass.\n2. Top up with chilled dry white wine.',
     ingredients: [
       { name: 'White Wine', quantity: '90', unit: 'ml' },
       { name: 'Creme de Cassis', quantity: '10', unit: 'ml' }
@@ -817,34 +818,34 @@ const COCKTAILS = [
   {
     id: 50,
     name: 'Long Island Iced Tea',
-    description: 'A potent and refreshing cocktail that combines five different spirits with sour mix and cola. Despite its name, it contains no actual tea.',
+    description: 'A potent and refreshing cocktail that combines five different spirits with lemon juice, sugar syrup and a splash of cola. Despite its name, it contains no actual tea.',
     emoji: '🧊',
     image_url: require('../../assets/icons/long-island-iced-tea.png'),
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Add all spirits and sour mix to a Collins glass with ice.\n2. Top with cola.\n3. Stir gently to combine.\n4. Garnish with a lemon wedge.',
+    steps: '1. Add all ingredients to a highball glass filled with ice.\n2. Stir gently to combine.\n3. Garnish with a lemon slice if desired.',
     ingredients: [
       { name: 'Vodka', quantity: '15', unit: 'ml' },
-      { name: 'Gin', quantity: '15', unit: 'ml' },
-      { name: 'White Rum', quantity: '15', unit: 'ml' },
       { name: 'Tequila', quantity: '15', unit: 'ml' },
-      { name: 'Triple Sec', quantity: '15', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '20', unit: 'ml' },
-      { name: 'Coca-Cola', quantity: '60', unit: 'ml' }
+      { name: 'White Rum', quantity: '15', unit: 'ml' },
+      { name: 'Gin', quantity: '15', unit: 'ml' },
+      { name: 'Cointreau', quantity: '15', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '25', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '30', unit: 'ml' },
+      { name: 'Cola', quantity: '30', unit: 'ml' }
     ]
   },
   {
     id: 51,
     name: 'Mai Tai',
-    description: 'A tropical rum cocktail created in the 1940s in California. It combines dark and light rum with lime juice and orgeat for a complex, fruity flavor.',
+    description: 'A tropical rum cocktail created in the 1940s in California. It combines amber Jamaican rum and Martinique molasses rum with lime juice, orange curaçao, orgeat and a touch of simple syrup for a complex, fruity flavor.',
     emoji: '🌺',
     image_url: require('../../assets/icons/mai-tai.png'),
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a rocks glass with crushed ice.\n4. Garnish with a mint sprig and lime wheel.',
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well and pour into a double rocks glass or highball glass.\n3. Garnish with a pineapple spear, mint leaves and lime peel.',
     ingredients: [
       { name: 'Amber Jamaican Rum', quantity: '30', unit: 'ml' },
       { name: 'Martinique Rum', quantity: '30', unit: 'ml' },
@@ -863,7 +864,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Tequila',
     preparation_time: 4,
-    steps: '1. Rim a rocks glass with salt.\n2. Add all ingredients to a shaker with ice.\n3. Shake well until chilled.\n4. Strain into the prepared glass with ice.\n5. Garnish with a lime wedge.',
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well and strain into a chilled cocktail glass (or a rocks glass over ice).\n3. Optionally rim half the glass with salt and garnish with a lime wedge.',
     ingredients: [
       { name: 'Tequila', quantity: '50', unit: 'ml' },
       { name: 'Lime Juice', quantity: '15', unit: 'ml' },
@@ -873,15 +874,15 @@ const COCKTAILS = [
   {
     id: 53,
     name: 'Mimosa',
-    description: 'A sparkling and refreshing cocktail that is perfect for brunch. It combines Champagne with orange juice for a light, fruity, and festive drink.',
+    description: 'A sparkling and refreshing cocktail that is perfect for brunch. It combines Prosecco with orange juice for a light, fruity, and festive drink.',
     emoji: '🍊',
     image_url: require('../../assets/icons/mimosa.png'),
     is_alcoholic: true,
-    base_spirit: 'Champagne',
+    base_spirit: 'Prosecco',
     preparation_time: 3,
-    steps: '1. Pour orange juice into a champagne flute.\n2. Slowly top with chilled Champagne.\n3. Gently stir to combine.\n4. Serve immediately.',
+    steps: '1. Pour the orange juice into a Champagne flute.\n2. Gently pour the chilled Prosecco down the side of the glass.\n3. Stir gently and garnish with an orange twist if desired.',
     ingredients: [
-      { name: 'Champagne', quantity: '75', unit: 'ml' },
+      { name: 'Prosecco', quantity: '75', unit: 'ml' },
       { name: 'Orange Juice', quantity: '75', unit: 'ml' }
     ]
   },
@@ -894,11 +895,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Bourbon',
     preparation_time: 4,
-    steps: '1. Add mint leaves and sugar to a julep cup.\n2. Gently muddle to release mint oils.\n3. Add bourbon and crushed ice.\n4. Stir until the cup is frosted.\n5. Garnish with a generous mint sprig.',
+    steps: '1. Gently muddle the mint with the sugar and water in a julep cup.\n2. Fill the cup with cracked ice, add the bourbon and stir well until the cup frosts.\n3. Garnish with a mint sprig.',
     ingredients: [
       { name: 'Bourbon', quantity: '60', unit: 'ml' },
       { name: 'Mint', quantity: '4', unit: 'sprigs' },
-      { name: 'Powdered Sugar', quantity: '1', unit: 'tsp' },
+      { name: 'Sugar', quantity: '1', unit: 'tsp' },
       { name: 'Water', quantity: '2', unit: 'tsp' }
     ]
   },
@@ -911,12 +912,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 5,
-    steps: '1. Add mint leaves to a Collins glass.\n2. Gently muddle to release mint oils.\n3. Add lime juice and sugar.\n4. Muddle again briefly.\n5. Fill with ice and add rum.\n6. Top with soda water.\n7. Stir gently and garnish with a mint sprig.',
+    steps: '1. Mix the mint sprigs with the sugar and lime juice in a highball glass.\n2. Add a splash of soda water and fill the glass with ice.\n3. Pour in the rum and top with soda water.\n4. Stir lightly to combine and garnish with mint sprigs and a lime slice.',
     ingredients: [
       { name: 'White Rum', quantity: '45', unit: 'ml' },
       { name: 'Lime Juice', quantity: '20', unit: 'ml' },
+      { name: 'Mint', quantity: '6', unit: 'sprigs' },
       { name: 'Sugar', quantity: '2', unit: 'tsp' },
-      { name: 'Mint Leaves', quantity: '6', unit: 'leaves' },
       { name: 'Soda Water', quantity: '60', unit: 'ml' }
     ]
   },
@@ -929,7 +930,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 3,
-    steps: '1. Add vodka and lime juice to a copper mug with ice.\n2. Top with ginger beer.\n3. Stir gently.\n4. Garnish with a lime wedge and mint sprig.',
+    steps: '1. Combine the vodka and ginger beer in a copper mug or rocks glass with ice.\n2. Add the lime juice and stir gently.\n3. Garnish with a lime slice.',
     ingredients: [
       { name: 'Vodka', quantity: '45', unit: 'ml' },
       { name: 'Ginger Beer', quantity: '120', unit: 'ml' },
@@ -945,7 +946,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a blender with ice.\n2. Blend until smooth.\n3. Pour into a hurricane glass.\n4. Garnish with a pineapple wedge and cherry.',
+    steps: '1. Blend all ingredients with ice in an electric blender.\n2. Pour into a large glass and serve with straws.\n3. Garnish with a slice of pineapple and a cocktail cherry.',
     ingredients: [
       { name: 'White Rum', quantity: '50', unit: 'ml' },
       { name: 'Coconut Cream', quantity: '30', unit: 'ml' },
@@ -955,18 +956,18 @@ const COCKTAILS = [
   {
     id: 58,
     name: 'Pisco Sour',
-    description: 'A frothy and refreshing cocktail from South America that combines pisco with lime juice, sugar, and egg white. This drink is known for its smooth, creamy texture.',
+    description: 'A frothy and refreshing cocktail from South America that combines pisco with fresh lemon juice, sugar syrup and egg white. This drink is known for its smooth, creamy texture.',
     emoji: '🥃',
     image_url: require('../../assets/icons/pisco-sour.png'),
     is_alcoholic: true,
     base_spirit: 'Pisco',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker without ice.\n2. Dry shake vigorously for 15 seconds.\n3. Add ice and shake again.\n4. Strain into a chilled cocktail glass.\n5. Garnish with Angostura bitters drops.',
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well and strain into a chilled goblet or coupe glass.\n3. Add a few dashes of Amargo bitters on top as an aromatic garnish.',
     ingredients: [
       { name: 'Pisco', quantity: '60', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
       { name: 'Simple Syrup', quantity: '20', unit: 'ml' },
-      { name: 'Egg White', quantity: '1', unit: 'pc' }
+      { name: 'Egg White', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -978,7 +979,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 3,
-    steps: '1. Add vodka and cranberry juice to a highball glass with ice.\n2. Top with grapefruit juice.\n3. Stir gently.\n4. Garnish with a lime wedge.',
+    steps: '1. Build all ingredients in a highball glass filled with ice.\n2. Stir gently and garnish with orange zest and a cherry.',
     ingredients: [
       { name: 'Vodka', quantity: '40', unit: 'ml' },
       { name: 'Cranberry Juice', quantity: '120', unit: 'ml' },
@@ -994,7 +995,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 3,
-    steps: '1. Add all ingredients to a highball glass with ice.\n2. Stir gently to combine.\n3. Garnish with an orange slice.',
+    steps: '1. Build all ingredients in a highball glass filled with ice.\n2. Stir gently and garnish with half an orange slice.',
     ingredients: [
       { name: 'Vodka', quantity: '40', unit: 'ml' },
       { name: 'Peach Schnapps', quantity: '20', unit: 'ml' },
@@ -1011,15 +1012,15 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 5,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a Collins glass with ice.\n4. Top with soda water if desired.\n5. Garnish with a cherry and pineapple wedge.',
+    steps: '1. Pour all ingredients into a shaker filled with ice.\n2. Shake well and strain into a hurricane glass.\n3. Garnish with pineapple and a maraschino cherry.',
     ingredients: [
       { name: 'Gin', quantity: '30', unit: 'ml' },
       { name: 'Cherry Heering', quantity: '15', unit: 'ml' },
-      { name: 'Benedictine', quantity: '7.5', unit: 'ml' },
       { name: 'Cointreau', quantity: '7.5', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '15', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '10', unit: 'ml' },
-      { name: 'Grenadine', quantity: '7.5', unit: 'ml' },
+      { name: 'Benedictine', quantity: '7.5', unit: 'ml' },
+      { name: 'Pineapple Juice', quantity: '120', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Grenadine', quantity: '10', unit: 'ml' },
       { name: 'Angostura Bitters', quantity: '1', unit: 'dash' }
     ]
   },
@@ -1032,7 +1033,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Tequila',
     preparation_time: 3,
-    steps: '1. Add tequila and orange juice to a Collins glass with ice.\n2. Stir gently.\n3. Slowly pour grenadine down the side of the glass.\n4. Do not stir - let the colors layer.\n5. Garnish with an orange slice and cherry.',
+    steps: '1. Pour the tequila and orange juice directly into a highball glass filled with ice.\n2. Slowly add the grenadine so it settles at the bottom and creates a sunrise effect.\n3. Do not stir, and garnish with half an orange slice.',
     ingredients: [
       { name: 'Tequila', quantity: '45', unit: 'ml' },
       { name: 'Orange Juice', quantity: '90', unit: 'ml' },
@@ -1048,9 +1049,9 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon peel.',
+    steps: '1. Pour all ingredients into a shaker filled with ice.\n2. Shake well and strain into a chilled cocktail glass.\n3. Garnish with lemon zest.',
     ingredients: [
-      { name: 'Gin', quantity: '60', unit: 'ml' },
+      { name: 'Gin', quantity: '45', unit: 'ml' },
       { name: 'Vodka', quantity: '15', unit: 'ml' },
       { name: 'Lillet Blanc', quantity: '7.5', unit: 'ml' }
     ]
@@ -1064,53 +1065,54 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 5,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a tall glass with ice.\n4. Top with more rum if desired.\n5. Garnish with a mint sprig and fruit.',
+    steps: '1. Add all ingredients to an electric blender with about 170 g of cracked ice.\n2. Pulse blend for a few seconds.\n3. Pour into a tall tumbler glass and garnish with mint leaves.',
     ingredients: [
-      { name: 'Jamaican Rum', quantity: '45', unit: 'ml' },
-      { name: 'Puerto Rican Rum', quantity: '15', unit: 'ml' },
-      { name: 'Gold Rum', quantity: '30', unit: 'ml' },
-      { name: 'Overproof Rum', quantity: '20', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '30', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '25', unit: 'ml' },
-      { name: 'Grapefruit Juice', quantity: '15', unit: 'ml' },
-      { name: 'Grenadine', quantity: '10', unit: 'ml' },
+      { name: 'Jamaican Dark Rum', quantity: '45', unit: 'ml' },
+      { name: 'Gold Rum', quantity: '45', unit: 'ml' },
+      { name: 'Demerara Rum', quantity: '30', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '20', unit: 'ml' },
+      { name: 'Falernum', quantity: '15', unit: 'ml' },
+      { name: 'Grapefruit Juice', quantity: '10', unit: 'ml' },
       { name: 'Cinnamon Syrup', quantity: '5', unit: 'ml' },
-      { name: 'Absinthe', quantity: '2', unit: 'dashes' }
+      { name: 'Grenadine', quantity: '1', unit: 'tsp' },
+      { name: 'Angostura Bitters', quantity: '1', unit: 'dash' },
+      { name: 'Pernod', quantity: '6', unit: 'drops' }
     ]
   },
   {
     id: 65,
     name: 'Barracuda',
-    description: 'A tropical and refreshing cocktail that combines rum with Galliano, pineapple juice, and lime. This drink offers a perfect balance of sweet and tart flavors.',
+    description: 'A tropical sparkling cocktail created aboard an Italian cruise liner in the 1950s. Gold rum, Galliano, pineapple and lime are topped with sparkling wine for a fruity, herbal fizz.',
     emoji: '🐟',
     image_url: require('../../assets/icons/barracuda.png'),
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a highball glass with ice.\n4. Top with prosecco if desired.\n5. Garnish with a pineapple wedge.',
+    steps: '1. Shake the rum, Galliano, pineapple juice, lime juice and syrup with ice.\n2. Fine strain into a chilled coupe or cocktail glass.\n3. Top with the sparkling wine.\n4. Garnish with a pineapple wedge.',
     ingredients: [
-      { name: 'White Rum', quantity: '30', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '60', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
-      { name: 'Angostura Bitters', quantity: '1', unit: 'dash' },
-      { name: 'Prosecco', quantity: '60', unit: 'ml' }
+      { name: 'Gold Rum', quantity: '45', unit: 'ml' },
+      { name: 'Galliano', quantity: '15', unit: 'ml' },
+      { name: 'Pineapple Juice', quantity: '45', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '7.5', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '5', unit: 'ml' },
+      { name: 'Prosecco', quantity: '30', unit: 'ml' }
     ]
   },
   {
     id: 66,
-    name: "Bee's Knees",
+    name: 'Bee\'s Knees',
     description: 'A Prohibition-era cocktail that combines gin with honey syrup and lemon juice. The honey masks the harshness of bootleg gin, creating a smooth, sweet, and sour drink.',
     emoji: '🐝',
     image_url: require('../../assets/icons/bee-s-knees.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon twist.',
+    steps: '1. Stir the honey syrup with the lemon and orange juices until dissolved.\n2. Add the gin and shake with ice.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon or orange zest if desired.',
     ingredients: [
-      { name: 'Gin', quantity: '50', unit: 'ml' },
-      { name: 'Honey Syrup', quantity: '15', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '20', unit: 'ml' }
+      { name: 'Gin', quantity: '52.5', unit: 'ml' },
+      { name: 'Honey Syrup', quantity: '10', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Orange Juice', quantity: '22.5', unit: 'ml' }
     ]
   },
   {
@@ -1122,12 +1124,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add gin, lemon juice, and sugar to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a rocks glass with crushed ice.\n4. Drizzle blackberry liqueur over the top.\n5. Garnish with fresh berries.',
+    steps: '1. Pour all ingredients except the blackberry liqueur into a shaker and shake well with ice.\n2. Strain into a chilled old fashioned glass filled with crushed ice.\n3. Pour the blackberry liqueur over the top in a circular motion.\n4. Garnish with a lemon slice and blackberries.',
     ingredients: [
-      { name: 'Gin', quantity: '45', unit: 'ml' },
-      { name: 'Blackberry Liqueur', quantity: '15', unit: 'ml' },
+      { name: 'Gin', quantity: '50', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '25', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '10', unit: 'ml' }
+      { name: 'Simple Syrup', quantity: '12.5', unit: 'ml' },
+      { name: 'Blackberry Liqueur', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -1139,27 +1141,27 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 3,
-    steps: '1. Add lime juice and honey to a glass.\n2. Muddle to combine.\n3. Add rum and ice.\n4. Stir gently.\n5. Garnish with a lime wheel.',
+    steps: '1. Mix the honey with the water and lime juice and spread the mixture over the bottom and sides of the glass.\n2. Add cracked ice and then the rum.\n3. Stir energetically from bottom to top and garnish with a lime wedge.',
     ingredients: [
       { name: 'White Rum', quantity: '60', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '30', unit: 'ml' },
-      { name: 'Honey Syrup', quantity: '20', unit: 'ml' }
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Honey', quantity: '15', unit: 'ml' },
+      { name: 'Water', quantity: '50', unit: 'ml' }
     ]
   },
   {
     id: 69,
-    name: "Dark 'n' Stormy",
+    name: 'Dark \'n\' Stormy',
     description: 'A refreshing and spicy cocktail that combines dark rum with ginger beer. This popular drink originated in Bermuda and is known for its distinctive layered appearance.',
     emoji: '⛈️',
     image_url: require('../../assets/icons/dark-n-stormy.png'),
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 3,
-    steps: '1. Add ginger beer to a Collins glass with ice.\n2. Float dark rum on top.\n3. Do not stir - let the rum float.\n4. Garnish with a lime wedge.',
+    steps: '1. Fill a highball glass with ice and pour in the ginger beer.\n2. Top by floating the dark rum on top.\n3. Garnish with a lime wedge.',
     ingredients: [
       { name: 'Dark Rum', quantity: '60', unit: 'ml' },
-      { name: 'Ginger Beer', quantity: '120', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '10', unit: 'ml' }
+      { name: 'Ginger Beer', quantity: '100', unit: 'ml' }
     ]
   },
   {
@@ -1171,12 +1173,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake vigorously until well chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with three coffee beans.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.\n3. Garnish with three coffee beans.',
     ingredients: [
       { name: 'Vodka', quantity: '50', unit: 'ml' },
       { name: 'Coffee Liqueur', quantity: '30', unit: 'ml' },
-      { name: 'Espresso', quantity: '30', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '10', unit: 'ml' }
+      { name: 'Simple Syrup', quantity: '10', unit: 'ml' },
+      { name: 'Espresso', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -1188,10 +1190,10 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Fernet-Branca',
     preparation_time: 3,
-    steps: '1. Add Fernet-Branca to a Collins glass with ice.\n2. Top with Coca-Cola.\n3. Stir gently.\n4. Serve without garnish.',
+    steps: '1. Pour the Fernet-Branca into a double old fashioned glass with ice.\n2. Fill the glass up with cola and stir gently.',
     ingredients: [
-      { name: 'Fernet-Branca', quantity: '45', unit: 'ml' },
-      { name: 'Coca-Cola', quantity: '120', unit: 'ml' }
+      { name: 'Fernet-Branca', quantity: '50', unit: 'ml' },
+      { name: 'Cola', quantity: '120', unit: 'ml' }
     ]
   },
   {
@@ -1203,11 +1205,11 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a raspberry if desired.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.\n3. Squeeze lemon peel oil over the drink.',
     ingredients: [
       { name: 'Vodka', quantity: '45', unit: 'ml' },
       { name: 'Raspberry Liqueur', quantity: '15', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '30', unit: 'ml' }
+      { name: 'Pineapple Juice', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -1219,12 +1221,15 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Mezcal',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime wheel.',
+    steps: '1. Pour all ingredients into a shaker.\n2. Shake vigorously with ice and strain into a chilled cocktail glass or over ice in a rocks glass.',
     ingredients: [
       { name: 'Mezcal', quantity: '30', unit: 'ml' },
-      { name: 'Maraschino Liqueur', quantity: '22.5', unit: 'ml' },
+      { name: 'Overproof White Rum', quantity: '15', unit: 'ml' },
+      { name: 'Falernum', quantity: '15', unit: 'ml' },
+      { name: 'Maraschino Liqueur', quantity: '5', unit: 'ml' },
       { name: 'Lime Juice', quantity: '22.5', unit: 'ml' },
-      { name: 'Green Chartreuse', quantity: '22.5', unit: 'ml' }
+      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Egg White', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -1236,9 +1241,9 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Rim a cocktail glass with sugar.\n2. Add all ingredients to a shaker with ice.\n3. Shake well until chilled.\n4. Strain into the prepared glass.\n5. Garnish with a lemon twist.',
+    steps: '1. Pour all ingredients into a shaker with ice.\n2. Shake well and strain into a chilled cocktail glass.\n3. Optionally rim the glass with sugar and garnish with a lemon twist.',
     ingredients: [
-      { name: 'Vodka', quantity: '50', unit: 'ml' },
+      { name: 'Vodka', quantity: '30', unit: 'ml' },
       { name: 'Triple Sec', quantity: '20', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '15', unit: 'ml' }
     ]
@@ -1246,16 +1251,16 @@ const COCKTAILS = [
   {
     id: 75,
     name: 'Naked and Famous',
-    description: 'A modern cocktail from the early 2000s that combines mezcal with green Chartreuse, Aperol, and lime juice. This drink offers a perfect balance of smoky, herbal, and citrus flavors.',
+    description: 'A modern classic created by Joaquín Simó in 2011 at Death & Co in New York. Mezcal, yellow Chartreuse, Aperol and lime juice create a perfectly balanced mix of smoky, herbal and citrus flavors.',
     emoji: '🤪',
     image_url: require('../../assets/icons/naked-and-famous.png'),
     is_alcoholic: true,
     base_spirit: 'Mezcal',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime twist.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
       { name: 'Mezcal', quantity: '22.5', unit: 'ml' },
-      { name: 'Green Chartreuse', quantity: '22.5', unit: 'ml' },
+      { name: 'Yellow Chartreuse', quantity: '22.5', unit: 'ml' },
       { name: 'Aperol', quantity: '22.5', unit: 'ml' },
       { name: 'Lime Juice', quantity: '22.5', unit: 'ml' }
     ]
@@ -1269,11 +1274,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add bourbon, lemon juice, and sugar to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a rocks glass with ice.\n4. Float red wine on top by pouring over a spoon.\n5. Serve without stirring.',
+    steps: '1. Pour all ingredients except the red wine into a shaker.\n2. Shake vigorously with ice and strain into a chilled rocks glass filled with ice.\n3. Float the red wine on top.\n4. Garnish with lemon or orange zest and a cherry.',
     ingredients: [
       { name: 'Bourbon', quantity: '60', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '20', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '10', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '22.5', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
+      { name: 'Egg White', quantity: '15', unit: 'ml' },
       { name: 'Red Wine', quantity: '15', unit: 'ml' }
     ]
   },
@@ -1286,11 +1292,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add rum, lime juice, sugar, and bitters to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a champagne flute.\n4. Top with Champagne.\n5. Garnish with a mint sprig.',
+    steps: '1. Pour all ingredients except the sparkling wine into a shaker and shake well with ice.\n2. Strain into a chilled elegant cocktail glass.\n3. Top up with the sparkling wine and garnish with a mint sprig.',
     ingredients: [
-      { name: 'Dark Rum', quantity: '45', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '20', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Mint Leaves', quantity: '8', unit: 'leaves' },
+      { name: 'Aged Rum', quantity: '45', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '30', unit: 'ml' },
       { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' },
       { name: 'Champagne', quantity: '60', unit: 'ml' }
     ]
@@ -1304,13 +1311,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Tequila',
     preparation_time: 3,
-    steps: '1. Rim a Collins glass with salt.\n2. Add tequila and lime juice to the glass with ice.\n3. Top with grapefruit soda.\n4. Stir gently.\n5. Garnish with a lime wedge.',
+    steps: '1. Pour the tequila into a highball glass and squeeze in the lime juice.\n2. Add ice and a pinch of salt, then fill up with pink grapefruit soda.\n3. Stir gently and garnish with a slice of lime.',
     ingredients: [
       { name: 'Tequila', quantity: '50', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
-      { name: 'Soda Water', quantity: '120', unit: 'ml' },
-      { name: 'Grapefruit Juice', quantity: '30', unit: 'ml' },
-      { name: 'Salt', quantity: '1', unit: 'pinch' }
+      { name: 'Lime Juice', quantity: '5', unit: 'ml' },
+      { name: 'Salt', quantity: '1', unit: 'pinch' },
+      { name: 'Pink Grapefruit Soda', quantity: '100', unit: 'ml' }
     ]
   },
   {
@@ -1322,63 +1328,66 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Bourbon',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon twist if desired.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
-      { name: 'Bourbon', quantity: '22.5', unit: 'ml' },
-      { name: 'Aperol', quantity: '22.5', unit: 'ml' },
-      { name: 'Amaro Nonino', quantity: '22.5', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' }
+      { name: 'Bourbon', quantity: '30', unit: 'ml' },
+      { name: 'Amaro Nonino', quantity: '30', unit: 'ml' },
+      { name: 'Aperol', quantity: '30', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '30', unit: 'ml' }
     ]
   },
   {
     id: 80,
     name: 'Penicillin',
-    description: 'A modern classic cocktail from the 2000s that combines scotch with lemon juice, honey-ginger syrup, and an Islay scotch float. This drink is both warming and refreshing.',
+    description: 'A modern classic cocktail from the 2000s that combines blended scotch with fresh lemon juice, honey syrup, muddled ginger and a float of smoky Islay whisky. Warming and refreshing.',
     emoji: '💊',
     image_url: require('../../assets/icons/penicillin.png'),
     is_alcoholic: true,
     base_spirit: 'Scotch',
     preparation_time: 4,
-    steps: '1. Add blended scotch, lemon juice, and honey-ginger syrup to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a rocks glass with ice.\n4. Float Islay scotch on top.\n5. Garnish with a ginger slice.',
+    steps: '1. Muddle the fresh ginger in a shaker and add all ingredients except the Islay whisky.\n2. Fill the shaker with ice and shake well.\n3. Fine strain into a chilled old fashioned glass with ice.\n4. Float the Islay whisky on top and garnish with a candied ginger slice.',
     ingredients: [
-      { name: 'Scotch', quantity: '50', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '25', unit: 'ml' },
-      { name: 'Honey-Ginger Syrup', quantity: '25', unit: 'ml' },
-      { name: 'Islay Scotch', quantity: '10', unit: 'ml' }
+      { name: 'Blended Scotch', quantity: '60', unit: 'ml' },
+      { name: 'Islay Scotch', quantity: '7.5', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Honey Syrup', quantity: '22.5', unit: 'ml' },
+      { name: 'Ginger', quantity: '3', unit: 'slices' }
     ]
   },
   {
     id: 81,
     name: 'Russian Spring Punch',
-    description: 'A refreshing and fruity cocktail that combines vodka with raspberry liqueur, lemon juice, and soda water. This light drink is perfect for spring and summer.',
+    description: 'A sparkling, fruity punch created by legendary bartender Dick Bradsell in 1980s London. Vodka, lemon and crème de cassis are topped with sparkling wine for a light, celebratory drink.',
     emoji: '🌸',
     image_url: require('../../assets/icons/russian-spring-punch.png'),
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Add vodka, raspberry liqueur, and lemon juice to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a Collins glass with ice.\n4. Top with soda water.\n5. Garnish with a lemon wheel.',
+    steps: '1. Pour all ingredients except the sparkling wine into a shaker and shake well with ice.\n2. Strain into a chilled tall tumbler glass filled with ice.\n3. Top up with sparkling wine and garnish with blackberries and a lemon slice.',
     ingredients: [
-      { name: 'Vodka', quantity: '40', unit: 'ml' },
-      { name: 'Raspberry Liqueur', quantity: '20', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '20', unit: 'ml' },
-      { name: 'Soda Water', quantity: '60', unit: 'ml' }
+      { name: 'Vodka', quantity: '25', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '25', unit: 'ml' },
+      { name: 'Creme de Cassis', quantity: '15', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '10', unit: 'ml' },
+      { name: 'Sparkling Wine', quantity: '60', unit: 'ml' }
     ]
   },
   {
     id: 82,
     name: 'Spicy Fifty',
-    description: 'A modern cocktail that combines vodka with elderflower liqueur, lime juice, and chili. This drink offers a unique balance of sweet, sour, and spicy flavors.',
+    description: 'A modern cocktail that combines vanilla vodka with elderflower cordial, lime juice, honey syrup and a hint of red chilli. It offers a unique balance of sweet, sour and spicy flavors.',
     emoji: '🌶️',
     image_url: require('../../assets/icons/spicy-fifty.png'),
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a chili pepper or lime twist.',
+    steps: '1. Pour all ingredients into a shaker and shake well with ice.\n2. Double strain into a chilled cocktail glass.\n3. Garnish with a red chili pepper.',
     ingredients: [
-      { name: 'Vodka', quantity: '40', unit: 'ml' },
-      { name: 'Elderflower Liqueur', quantity: '15', unit: 'ml' },
+      { name: 'Vanilla Vodka', quantity: '50', unit: 'ml' },
+      { name: 'Elderflower Cordial', quantity: '15', unit: 'ml' },
       { name: 'Lime Juice', quantity: '15', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '10', unit: 'ml' }
+      { name: 'Honey Syrup', quantity: '10', unit: 'ml' },
+      { name: 'Red Chili', quantity: '2', unit: 'slices' }
     ]
   },
   {
@@ -1390,7 +1399,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Aperol',
     preparation_time: 3,
-    steps: '1. Add Aperol to a wine glass with ice.\n2. Top with Prosecco.\n3. Add a splash of soda water.\n4. Stir gently.\n5. Garnish with an orange slice.',
+    steps: '1. Build all ingredients in a wine glass filled with ice.\n2. Stir gently and garnish with a slice of orange.',
     ingredients: [
       { name: 'Aperol', quantity: '60', unit: 'ml' },
       { name: 'Prosecco', quantity: '90', unit: 'ml' },
@@ -1400,18 +1409,19 @@ const COCKTAILS = [
   {
     id: 84,
     name: 'Suffering Bastard',
-    description: 'A refreshing and ginger-flavored cocktail that combines gin with bourbon, ginger beer, and lime. Created in Cairo during World War II, it is perfect for hot weather.',
+    description: 'A restorative gin and cognac highball created in Cairo during World War II. Ginger beer, lime and a dash of bitters make it refreshing and warming at once.',
     emoji: '🐪',
     image_url: require('../../assets/icons/suffering-bastard.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 4,
-    steps: '1. Add gin, bourbon, and lime juice to a Collins glass with ice.\n2. Top with ginger beer.\n3. Stir gently.\n4. Garnish with a mint sprig and lime wedge.',
+    steps: '1. Pour all ingredients except the ginger beer into a shaker and shake well with ice.\n2. Pour unstrained into a Collins glass or mug and top up with ginger beer.\n3. Garnish with a mint sprig and an orange slice if desired.',
     ingredients: [
+      { name: 'Cognac', quantity: '30', unit: 'ml' },
       { name: 'Gin', quantity: '30', unit: 'ml' },
-      { name: 'Bourbon', quantity: '30', unit: 'ml' },
-      { name: 'Ginger Beer', quantity: '120', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '15', unit: 'ml' }
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' },
+      { name: 'Ginger Beer', quantity: '120', unit: 'ml' }
     ]
   },
   {
@@ -1423,23 +1433,24 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Whiskey',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a cherry.',
+    steps: '1. Pour all ingredients into a mixing glass with ice.\n2. Stir well and strain into a chilled martini glass.\n3. Garnish with a slice of orange.',
     ingredients: [
       { name: 'Irish Whiskey', quantity: '50', unit: 'ml' },
       { name: 'Sweet Vermouth', quantity: '25', unit: 'ml' },
-      { name: 'Green Chartreuse', quantity: '15', unit: 'ml' }
+      { name: 'Green Chartreuse', quantity: '15', unit: 'ml' },
+      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' }
     ]
   },
   {
     id: 86,
-    name: "Tommy's Margarita",
+    name: 'Tommy\'s Margarita',
     description: 'A simplified version of the classic Margarita that replaces triple sec with agave syrup. Created by Julio Bermejo in San Francisco, it highlights the tequila flavor.',
     emoji: '🍹',
     image_url: require('../../assets/icons/tommy-s-margarita.png'),
     is_alcoholic: true,
     base_spirit: 'Tequila',
     preparation_time: 4,
-    steps: '1. Rim a rocks glass with salt.\n2. Add tequila, lime juice, and agave syrup to a shaker with ice.\n3. Shake well until chilled.\n4. Strain into the prepared glass with ice.\n5. Garnish with a lime wedge.',
+    steps: '1. Pour all ingredients into a cocktail shaker and shake well with ice.\n2. Strain into a chilled rocks glass filled with ice.\n3. Garnish with a lime slice.',
     ingredients: [
       { name: 'Tequila', quantity: '60', unit: 'ml' },
       { name: 'Lime Juice', quantity: '30', unit: 'ml' },
@@ -1455,12 +1466,12 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Angostura Bitters',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lemon twist.',
+    steps: '1. Pour all ingredients into a cocktail shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.',
     ingredients: [
       { name: 'Angostura Bitters', quantity: '45', unit: 'ml' },
-      { name: 'Orgeat', quantity: '20', unit: 'ml' },
-      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
-      { name: 'Rye Whiskey', quantity: '7.5', unit: 'ml' }
+      { name: 'Orgeat', quantity: '30', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Rye Whiskey', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -1472,63 +1483,64 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime wheel.',
+    steps: '1. Pour all ingredients into a cocktail shaker and shake well with ice.\n2. Strain into a chilled cocktail glass.\n3. Garnish with a lime wheel if desired.',
     ingredients: [
       { name: 'White Rum', quantity: '30', unit: 'ml' },
       { name: 'Galliano', quantity: '15', unit: 'ml' },
       { name: 'Triple Sec', quantity: '15', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '20', unit: 'ml' }
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' }
     ]
   },
   {
     id: 89,
-    name: "Pimm's Cup",
+    name: 'Pimm\'s Cup',
     description: 'A classic British summer drink that combines Pimm\'s No. 1 with lemonade and fresh fruit. This refreshing cocktail is a staple at Wimbledon and garden parties.',
     emoji: '🍸',
     image_url: require('../../assets/icons/pimm-s-cup.png'),
     is_alcoholic: true,
     base_spirit: 'Pimms No 1',
     preparation_time: 4,
-    steps: '1. Add Pimm\'s to a Collins glass with ice.\n2. Top with lemonade.\n3. Add sliced cucumber, strawberries, and orange.\n4. Stir gently.\n5. Garnish with a mint sprig.',
+    steps: '1. Add the Pimm\'s No. 1 to a highball or Collins glass filled with ice.\n2. Top with lemonade and stir gently.\n3. Add the cucumber, sliced strawberry, orange slice and mint leaves.\n4. Garnish with a mint sprig.',
     ingredients: [
       { name: 'Pimms No 1', quantity: '50', unit: 'ml' },
       { name: 'Lemonade', quantity: '150', unit: 'ml' },
-      { name: 'Cucumber', quantity: '3', unit: 'slices' }
+      { name: 'Cucumber', quantity: '3', unit: 'slices' },
+      { name: 'Strawberry', quantity: '1', unit: 'pc' },
+      { name: 'Orange', quantity: '1', unit: 'slice' },
+      { name: 'Mint Leaves', quantity: '4', unit: 'leaves' }
     ]
   },
   {
     id: 90,
     name: 'Rum Punch',
-    description: 'A tropical and fruity cocktail that combines multiple rums with fruit juices and grenadine. This classic party drink is perfect for large gatherings.',
+    description: 'A classic Caribbean punch built on the traditional formula of one part sour, two parts sweet, three parts strong and four parts weak. Overproof rum, lime, sugar syrup and bitters make a bright, boozy refresher.',
     emoji: '🍹',
     image_url: require('../../assets/icons/rum-punch.png'),
     is_alcoholic: true,
     base_spirit: 'Rum',
     preparation_time: 4,
-    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake well until chilled.\n3. Strain into a Collins glass with ice.\n4. Top with soda water if desired.\n5. Garnish with a fruit slice.',
+    steps: '1. Shake all ingredients with ice.\n2. Strain into an ice-filled Collins glass.\n3. Garnish with a skewered orange slice and a maraschino cherry.',
     ingredients: [
-      { name: 'White Rum', quantity: '30', unit: 'ml' },
-      { name: 'Dark Rum', quantity: '30', unit: 'ml' },
-      { name: 'Orange Juice', quantity: '30', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '30', unit: 'ml' },
+      { name: 'Overproof White Rum', quantity: '45', unit: 'ml' },
       { name: 'Lime Juice', quantity: '15', unit: 'ml' },
-      { name: 'Grenadine', quantity: '10', unit: 'ml' }
+      { name: 'Sugar Syrup', quantity: '30', unit: 'ml' },
+      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' },
+      { name: 'Water', quantity: '60', unit: 'ml' }
     ]
   },
   {
     id: 91,
     name: 'Gimlet',
-    description: 'A simple and classic cocktail that combines gin with lime juice. This refreshing drink dates back to the British Royal Navy and remains a timeless favorite.',
+    description: 'A timeless gin cocktail made with lime cordial. Bright, tart and slightly sweet, it has been a British favorite since the days of the Royal Navy.',
     emoji: '🍸',
     image_url: require('../../assets/icons/gimlet.png'),
     is_alcoholic: true,
     base_spirit: 'Gin',
     preparation_time: 3,
-    steps: '1. Add gin and lime juice to a mixing glass with ice.\n2. Stir well until chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a lime wheel.',
+    steps: '1. Shake the gin and lime cordial with ice.\n2. Fine strain into a chilled coupe or cocktail glass.\n3. Garnish with a lime wedge.',
     ingredients: [
       { name: 'Gin', quantity: '60', unit: 'ml' },
-      { name: 'Lime Juice', quantity: '20', unit: 'ml' },
-      { name: 'Simple Syrup', quantity: '10', unit: 'ml' }
+      { name: 'Lime Cordial', quantity: '30', unit: 'ml' }
     ]
   },
   {
@@ -1540,7 +1552,7 @@ const COCKTAILS = [
     is_alcoholic: true,
     base_spirit: 'Vodka',
     preparation_time: 3,
-    steps: '1. Add vodka to a highball glass with ice.\n2. Top with orange juice.\n3. Stir gently.\n4. Garnish with an orange slice.',
+    steps: '1. Add the vodka to a highball glass filled with ice.\n2. Top with orange juice and stir gently.\n3. Garnish with an orange slice.',
     ingredients: [
       { name: 'Vodka', quantity: '50', unit: 'ml' },
       { name: 'Orange Juice', quantity: '120', unit: 'ml' }
@@ -1555,44 +1567,44 @@ const COCKTAILS = [
     is_alcoholic: false,
     base_spirit: 'None',
     preparation_time: 5,
-    steps: '1. Add mint leaves to a Collins glass.\n2. Gently muddle to release mint oils.\n3. Add lime juice and sugar.\n4. Muddle again briefly.\n5. Fill with ice and top with soda water.\n6. Stir gently and garnish with a mint sprig.',
+    steps: '1. Add the mint leaves, lime juice and sugar to a Collins glass and muddle gently.\n2. Fill the glass with ice and top with soda water.\n3. Stir gently and garnish with a mint sprig.',
     ingredients: [
       { name: 'Lime Juice', quantity: '20', unit: 'ml' },
       { name: 'Sugar', quantity: '2', unit: 'tsp' },
-      { name: 'Mint Leaves', quantity: '6', unit: 'leaves' },
+      { name: 'Mint Leaves', quantity: '8', unit: 'leaves' },
       { name: 'Soda Water', quantity: '120', unit: 'ml' }
     ]
   },
   {
     id: 94,
     name: 'Shirley Temple',
-    description: 'A sweet and fizzy mocktail made with ginger ale, grenadine, and orange juice. A classic choice for kids and non-drinkers alike.',
+    description: 'A sweet and fizzy mocktail traditionally made with ginger ale and a splash of grenadine, garnished with a maraschino cherry.',
     emoji: '🍒',
     image_url: require('../../assets/icons/shirley-temple.png'),
     is_alcoholic: false,
     base_spirit: 'None',
     preparation_time: 3,
-    steps: '1. Fill a highball glass with ice.\n2. Add grenadine and orange juice.\n3. Top with ginger ale.\n4. Stir gently.\n5. Garnish with a maraschino cherry and orange slice.',
+    steps: '1. Fill a highball glass with ice.\n2. Add the grenadine and top with ginger ale.\n3. Stir gently and garnish with a maraschino cherry.',
     ingredients: [
-      { name: 'Ginger Ale', quantity: '120', unit: 'ml' },
+      { name: 'Ginger Ale', quantity: '150', unit: 'ml' },
       { name: 'Grenadine', quantity: '10', unit: 'ml' },
-      { name: 'Orange Juice', quantity: '30', unit: 'ml' },
       { name: 'Maraschino Cherry', quantity: '1', unit: 'pc' }
     ]
   },
   {
     id: 95,
-    name: 'Virgin Pi\u00f1a Colada',
-    description: 'A tropical and creamy mocktail that combines coconut cream and pineapple juice. All the flavor of the classic without the rum.',
+    name: 'Virgin Piña Colada',
+    description: 'A tropical and creamy mocktail that combines pineapple juice, coconut cream and a squeeze of lime. All the flavor of the classic without the rum.',
     emoji: '🥥',
     image_url: require('../../assets/icons/virgin-pina-colada.png'),
     is_alcoholic: false,
     base_spirit: 'None',
     preparation_time: 4,
-    steps: '1. Add coconut cream and pineapple juice to a blender with ice.\n2. Blend until smooth.\n3. Pour into a hurricane glass.\n4. Garnish with a pineapple wedge and cherry.',
+    steps: '1. Add all ingredients to a blender with ice.\n2. Blend until smooth and pour into a hurricane glass.\n3. Garnish with a pineapple wedge and a cherry.',
     ingredients: [
+      { name: 'Pineapple Juice', quantity: '120', unit: 'ml' },
       { name: 'Coconut Cream', quantity: '60', unit: 'ml' },
-      { name: 'Pineapple Juice', quantity: '90', unit: 'ml' }
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' }
     ]
   },
   {
@@ -1604,13 +1616,14 @@ const COCKTAILS = [
     is_alcoholic: false,
     base_spirit: 'None',
     preparation_time: 5,
-    steps: '1. Add tomato juice, lemon juice, Worcestershire sauce, and hot sauce to a shaker with ice.\n2. Shake briefly to combine.\n3. Strain into a highball glass with ice.\n4. Garnish with celery stalk and lemon wedge.',
+    steps: '1. Stir all ingredients gently with ice in a mixing glass.\n2. Strain into a highball glass with ice.\n3. Garnish with a celery stalk and a lemon wedge.',
     ingredients: [
       { name: 'Tomato Juice', quantity: '150', unit: 'ml' },
       { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
       { name: 'Worcestershire Sauce', quantity: '2', unit: 'dashes' },
       { name: 'Tabasco', quantity: '1', unit: 'dash' },
-      { name: 'Celery Salt', quantity: '1', unit: 'dash' }
+      { name: 'Celery Salt', quantity: '1', unit: 'dash' },
+      { name: 'Black Pepper', quantity: '1', unit: 'pinch' }
     ]
   },
   {
@@ -1637,10 +1650,10 @@ const COCKTAILS = [
     is_alcoholic: false,
     base_spirit: 'None',
     preparation_time: 3,
-    steps: '1. Fill a highball glass with ice.\n2. Add Seedlip Garden.\n3. Top with tonic water.\n4. Stir gently.\n5. Garnish with a rosemary sprig and cucumber slice.',
+    steps: '1. Fill a highball glass with ice.\n2. Add the Seedlip Garden and top with tonic water.\n3. Stir gently and garnish with a rosemary sprig and a cucumber slice.',
     ingredients: [
       { name: 'Seedlip Garden', quantity: '50', unit: 'ml' },
-      { name: 'Tonic Water', quantity: '120', unit: 'ml' }
+      { name: 'Tonic Water', quantity: '150', unit: 'ml' }
     ]
   },
   {
@@ -1669,12 +1682,334 @@ const COCKTAILS = [
     is_alcoholic: false,
     base_spirit: 'None',
     preparation_time: 4,
-    steps: '1. Rim a rocks glass with salt.\n2. Add lime juice, agave syrup, and orange juice to a shaker with ice.\n3. Shake well until chilled.\n4. Strain into the prepared glass with ice.\n5. Garnish with a lime wedge.',
+    steps: '1. Rim a rocks glass with salt.\n2. Add the lime juice, orange juice and agave syrup to a shaker with ice.\n3. Shake well and strain into the prepared glass with ice.\n4. Garnish with a lime wedge.',
     ingredients: [
-      { name: 'Lime Juice', quantity: '20', unit: 'ml' },
-      { name: 'Agave Syrup', quantity: '15', unit: 'ml' },
-      { name: 'Orange Juice', quantity: '30', unit: 'ml' }
+      { name: 'Lime Juice', quantity: '45', unit: 'ml' },
+      { name: 'Orange Juice', quantity: '60', unit: 'ml' },
+      { name: 'Agave Syrup', quantity: '15', unit: 'ml' }
     ]
-  }
+  },
+  {
+    id: 101,
+    name: 'Cardinale',
+    description: 'A crisp, bittersweet Italian aperitif cocktail created at Harry\'s Bar in Venice. Gin and dry vermouth are lifted with a touch of Campari for a refined, ruby-red drink.',
+    emoji: '🍸',
+    image_url: require('../../assets/icons/cardinale.png'),
+    is_alcoholic: true,
+    base_spirit: 'Gin',
+    preparation_time: 4,
+    steps: '1. Pour all ingredients into a mixing glass with ice and stir well.\n2. Strain into a chilled cocktail glass.\n3. Garnish with a lemon zest.',
+    ingredients: [
+      { name: 'Gin', quantity: '40', unit: 'ml' },
+      { name: 'Dry Vermouth', quantity: '20', unit: 'ml' },
+      { name: 'Campari', quantity: '10', unit: 'ml' }
+    ]
+  },
+  {
+    id: 102,
+    name: 'Chartreuse Swizzle',
+    description: 'A vibrant modern tiki classic. Herbal green Chartreuse meets pineapple, lime and falernum over crushed ice, finished with mint and nutmeg.',
+    emoji: '🌿',
+    image_url: require('../../assets/icons/chartreuse-swizzle.png'),
+    is_alcoholic: true,
+    base_spirit: 'Green Chartreuse',
+    preparation_time: 4,
+    steps: '1. Pour all ingredients into a tall glass and add pebble ice.\n2. Swizzle vigorously with a swizzle stick or bar spoon until chilled and frothy.\n3. Fill the glass with more pebble ice.\n4. Garnish with mint leaves and freshly grated nutmeg.',
+    ingredients: [
+      { name: 'Green Chartreuse', quantity: '45', unit: 'ml' },
+      { name: 'Pineapple Juice', quantity: '30', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Falernum', quantity: '15', unit: 'ml' }
+    ]
+  },
+  {
+    id: 103,
+    name: 'Don\'s Special Daiquiri',
+    description: 'A tropical daiquiri variation from Don the Beachcomber, blending Jamaican and Cuban rums with passion fruit, lime and honey.',
+    emoji: '🌺',
+    image_url: require('../../assets/icons/dons-special-daiquiri.png'),
+    is_alcoholic: true,
+    base_spirit: 'Rum',
+    preparation_time: 4,
+    steps: '1. Blend all ingredients with crushed ice for a few seconds in a milkshake mixer or blender.\n2. Pour into a footed copa glass.\n3. Fill the glass with more crushed ice.\n4. Garnish with half a passion fruit.',
+    ingredients: [
+      { name: 'Gold Jamaican Rum', quantity: '30', unit: 'ml' },
+      { name: 'Cuban Rum', quantity: '15', unit: 'ml' },
+      { name: 'Passion Fruit Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Honey Syrup', quantity: '15', unit: 'ml' }
+    ]
+  },
+  {
+    id: 104,
+    name: 'Garibaldi',
+    description: 'A refreshing two-ingredient Italian highball pairing bitter Campari with fluffy, freshly squeezed orange juice. A beloved aperitivo and brunch drink.',
+    emoji: '🍊',
+    image_url: require('../../assets/icons/garibaldi.png'),
+    is_alcoholic: true,
+    base_spirit: 'Campari',
+    preparation_time: 3,
+    steps: '1. Fill a highball glass with ice.\n2. Pour in the Campari and top with freshly squeezed orange juice.\n3. Stir gently, or aerate the juice for a fluffy texture.\n4. Garnish with an orange wedge.',
+    ingredients: [
+      { name: 'Campari', quantity: '45', unit: 'ml' },
+      { name: 'Orange Juice', quantity: '120', unit: 'ml' }
+    ]
+  },
+  {
+    id: 105,
+    name: 'Gin Basil Smash',
+    description: 'A herbaceous modern classic from Hamburg, Germany. Gin, lemon and sugar are shaken hard with fresh basil for a vivid green, aromatic cocktail.',
+    emoji: '🌿',
+    image_url: require('../../assets/icons/gin-basil-smash.png'),
+    is_alcoholic: true,
+    base_spirit: 'Gin',
+    preparation_time: 4,
+    steps: '1. Add all ingredients to a shaker with ice.\n2. Shake vigorously until well chilled.\n3. Strain into a chilled cocktail glass.\n4. Garnish with a basil leaf if desired.',
+    ingredients: [
+      { name: 'Gin', quantity: '60', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '22.5', unit: 'ml' },
+      { name: 'Basil Leaves', quantity: '10', unit: 'leaves' }
+    ]
+  },
+  {
+    id: 106,
+    name: 'Grand Margarita',
+    description: 'A premium take on the Margarita, sweetened with Grand Marnier and served over ice in a salt-rimmed rocks glass.',
+    emoji: '🍹',
+    image_url: require('../../assets/icons/grand-margarita.png'),
+    is_alcoholic: true,
+    base_spirit: 'Tequila',
+    preparation_time: 4,
+    steps: '1. Rim a rocks glass with sea salt.\n2. Add all ingredients to a shaker with ice and shake hard for 10 seconds.\n3. Strain into the prepared glass with ice.\n4. Garnish with a lime slice.',
+    ingredients: [
+      { name: 'Tequila', quantity: '45', unit: 'ml' },
+      { name: 'Grand Marnier', quantity: '30', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' }
+    ]
+  },
+  {
+    id: 107,
+    name: 'IBA Tiki',
+    description: 'A complex modern tiki cocktail created for the International Bartenders Association. Aged and smoky rums, passion fruit, pineapple and lime are lifted with amaretto, Frangelico and ginger.',
+    emoji: '🗿',
+    image_url: require('../../assets/icons/iba-tiki.png'),
+    is_alcoholic: true,
+    base_spirit: 'Rum',
+    preparation_time: 5,
+    steps: '1. Muddle a thin slice of ginger in a cocktail shaker.\n2. Add all other ingredients and shake vigorously with ice.\n3. Strain into a chilled tiki glass filled with pebble ice.\n4. Garnish with citrus and a dehydrated pineapple slice.',
+    ingredients: [
+      { name: 'Aged Rum', quantity: '30', unit: 'ml' },
+      { name: 'Smoky Rum', quantity: '30', unit: 'ml' },
+      { name: 'Amaretto', quantity: '15', unit: 'ml' },
+      { name: 'Frangelico', quantity: '5', unit: 'ml' },
+      { name: 'Maraschino Liqueur', quantity: '5', unit: 'drops' },
+      { name: 'Passion Fruit Puree', quantity: '30', unit: 'ml' },
+      { name: 'Pineapple Juice', quantity: '90', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '30', unit: 'ml' },
+      { name: 'Ginger', quantity: '1', unit: 'slice' }
+    ]
+  },
+  {
+    id: 108,
+    name: 'John Collins',
+    description: 'A tall, sparkling gin sour and the close relative of the Tom Collins. Crisp, refreshing and lightly sweet, it is a classic highball.',
+    emoji: '🍋',
+    image_url: require('../../assets/icons/john-collins.png'),
+    is_alcoholic: true,
+    base_spirit: 'Gin',
+    preparation_time: 3,
+    steps: '1. Pour all ingredients directly into a highball glass filled with ice.\n2. Stir gently to combine.\n3. Garnish with a lemon slice and a maraschino cherry.',
+    ingredients: [
+      { name: 'Gin', quantity: '45', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Soda Water', quantity: '60', unit: 'ml' }
+    ]
+  },
+  {
+    id: 109,
+    name: 'Jungle Bird',
+    description: 'A bittersweet tropical classic created in Kuala Lumpur in the 1970s. Blackstrap rum and Campari are balanced by pineapple, lime and demerara syrup.',
+    emoji: '🦜',
+    image_url: require('../../assets/icons/jungle-bird.png'),
+    is_alcoholic: true,
+    base_spirit: 'Rum',
+    preparation_time: 4,
+    steps: '1. Add all ingredients to a shaker with ice and shake well.\n2. Strain into a rocks glass filled with ice.\n3. Garnish with a pineapple wedge.',
+    ingredients: [
+      { name: 'Blackstrap Rum', quantity: '45', unit: 'ml' },
+      { name: 'Campari', quantity: '22.5', unit: 'ml' },
+      { name: 'Pineapple Juice', quantity: '45', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Demerara Syrup', quantity: '15', unit: 'ml' }
+    ]
+  },
+  {
+    id: 110,
+    name: 'Missionary\'s Downfall',
+    description: 'A minty, frozen tropical cocktail from tiki pioneer Don the Beachcomber. White rum, peach brandy, lime, honey, mint and pineapple are blended into a refreshing slush.',
+    emoji: '🍍',
+    image_url: require('../../assets/icons/missionarys-downfall.png'),
+    is_alcoholic: true,
+    base_spirit: 'Rum',
+    preparation_time: 5,
+    steps: '1. Blend all ingredients with half a cup of crushed ice.\n2. Pour into a large goblet (coppa grande).\n3. Garnish with a mint sprig and a slice of pineapple.',
+    ingredients: [
+      { name: 'White Rum', quantity: '30', unit: 'ml' },
+      { name: 'Peach Brandy', quantity: '15', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Honey Syrup', quantity: '30', unit: 'ml' },
+      { name: 'Mint Leaves', quantity: '10', unit: 'leaves' },
+      { name: 'Pineapple Chunks', quantity: '4', unit: 'pc' }
+    ]
+  },
+  {
+    id: 111,
+    name: 'Pisco Punch',
+    description: 'A historic San Francisco punch from the 19th century. Pisco is brightened with pineapple, lemon and a splash of dry white wine, with a subtle hint of clove.',
+    emoji: '🍇',
+    image_url: require('../../assets/icons/pisco-punch.png'),
+    is_alcoholic: true,
+    base_spirit: 'Pisco',
+    preparation_time: 4,
+    steps: '1. Gently muddle the cloves with the simple syrup.\n2. Add the pisco, pineapple juice and lemon juice, then shake vigorously with ice.\n3. Double strain into a large goblet.\n4. Top with the dry white wine and stir gently.',
+    ingredients: [
+      { name: 'Pisco', quantity: '60', unit: 'ml' },
+      { name: 'Pineapple Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '15', unit: 'ml' },
+      { name: 'Dry White Wine', quantity: '30', unit: 'ml' },
+      { name: 'Cloves', quantity: '3', unit: 'pc' }
+    ]
+  },
+  {
+    id: 112,
+    name: 'Porn Star Martini',
+    description: 'A glamorous modern classic from London. Vanilla vodka and passion fruit are shaken into a silky, tropical martini, served with a shot of Champagne on the side.',
+    emoji: '⭐',
+    image_url: require('../../assets/icons/porn-star-martini.png'),
+    is_alcoholic: true,
+    base_spirit: 'Vodka',
+    preparation_time: 5,
+    steps: '1. Pour all ingredients except the Champagne into a shaker and shake well with ice.\n2. Double strain into a large chilled cocktail glass.\n3. Serve with a shot of Champagne on the side.\n4. Garnish with half a passion fruit.',
+    ingredients: [
+      { name: 'Vanilla Vodka', quantity: '50', unit: 'ml' },
+      { name: 'Passion Fruit Liqueur', quantity: '20', unit: 'ml' },
+      { name: 'Passion Fruit Puree', quantity: '50', unit: 'ml' },
+      { name: 'Vanilla Sugar', quantity: '2', unit: 'tsp' },
+      { name: 'Champagne', quantity: '50', unit: 'ml' }
+    ]
+  },
+  {
+    id: 113,
+    name: 'Rabo-de-Galo',
+    description: 'A bold Brazilian stirred cocktail whose name means "rooster\'s tail". Cachaça is paired with sweet vermouth and Cynar for a bittersweet, grown-up drink.',
+    emoji: '🐓',
+    image_url: require('../../assets/icons/rabo-de-galo.png'),
+    is_alcoholic: true,
+    base_spirit: 'Cachaca',
+    preparation_time: 3,
+    steps: '1. Combine all ingredients in a rocks glass.\n2. Add ice and stir briefly.\n3. Garnish with an orange twist.',
+    ingredients: [
+      { name: 'Cachaca', quantity: '60', unit: 'ml' },
+      { name: 'Sweet Vermouth', quantity: '20', unit: 'ml' },
+      { name: 'Cynar', quantity: '15', unit: 'ml' },
+      { name: 'Angostura Bitters', quantity: '2', unit: 'drops' }
+    ]
+  },
+  {
+    id: 114,
+    name: 'Remember the Maine',
+    description: 'A spirited pre-Prohibition cocktail named after the USS Maine. Rye whiskey, sweet vermouth and cherry brandy are finished with an absinthe-rinsed glass.',
+    emoji: '⚓',
+    image_url: require('../../assets/icons/remember-the-maine.png'),
+    is_alcoholic: true,
+    base_spirit: 'Whiskey',
+    preparation_time: 4,
+    steps: '1. Pour the absinthe into a coupe glass and swirl to coat the inside.\n2. Discard the excess absinthe and set the glass aside.\n3. Add the remaining ingredients to a mixing glass with ice and stir until chilled.\n4. Strain into the absinthe-rinsed glass and garnish with lemon zest.',
+    ingredients: [
+      { name: 'Rye Whiskey', quantity: '60', unit: 'ml' },
+      { name: 'Sweet Vermouth', quantity: '22.5', unit: 'ml' },
+      { name: 'Cherry Brandy', quantity: '15', unit: 'ml' },
+      { name: 'Absinthe', quantity: '7.5', unit: 'ml' }
+    ]
+  },
+  {
+    id: 115,
+    name: 'Sherry Cobbler',
+    description: 'A refreshing 19th-century American cobbler. Two styles of sherry are shaken with citrus and sugar, then poured over crushed ice with fresh berries.',
+    emoji: '🍓',
+    image_url: require('../../assets/icons/sherry-cobbler.png'),
+    is_alcoholic: true,
+    base_spirit: 'Sherry',
+    preparation_time: 5,
+    steps: '1. Combine the sherries, sugar and 2 quarter wheels each of orange and lemon in a shaker with ice and shake briskly.\n2. Strain into a julep cup filled with crushed ice.\n3. Garnish with fresh berries and orange and lemon slices.\n4. Serve with straws.',
+    ingredients: [
+      { name: 'Amontillado Sherry', quantity: '45', unit: 'ml' },
+      { name: 'Palo Cortado Sherry', quantity: '45', unit: 'ml' },
+      { name: 'Sugar', quantity: '1', unit: 'tsp' },
+      { name: 'Orange', quantity: '2', unit: 'slices' },
+      { name: 'Lemon', quantity: '2', unit: 'slices' }
+    ]
+  },
+  {
+    id: 116,
+    name: 'South Side',
+    description: 'A crisp, minty gin sour with roots in Prohibition-era Chicago. London dry gin and lemon are lifted with fresh mint and an optional touch of egg white.',
+    emoji: '🌿',
+    image_url: require('../../assets/icons/south-side.png'),
+    is_alcoholic: true,
+    base_spirit: 'Gin',
+    preparation_time: 4,
+    steps: '1. Pour all ingredients into a cocktail shaker and shake well with ice (if using egg white, shake vigorously).\n2. Double strain into a chilled cocktail glass.\n3. Garnish with a mint sprig.',
+    ingredients: [
+      { name: 'Gin', quantity: '60', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '30', unit: 'ml' },
+      { name: 'Simple Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Mint Leaves', quantity: '6', unit: 'leaves' },
+      { name: 'Egg White', quantity: '15', unit: 'ml' }
+    ]
+  },
+  {
+    id: 117,
+    name: 'Three Dots and a Dash',
+    description: 'A legendary tiki cocktail created by Don the Beachcomber during World War II. Martinique rhum, aged rum and warm spices are brightened with citrus and honey.',
+    emoji: '🍹',
+    image_url: require('../../assets/icons/three-dots-and-a-dash.png'),
+    is_alcoholic: true,
+    base_spirit: 'Rum',
+    preparation_time: 5,
+    steps: '1. Pour all ingredients into a blender with about 350 ml of crushed ice.\n2. Flash blend and pour into a footed copa glass.\n3. Fill the glass with more crushed ice.\n4. Garnish with three maraschino cherries and a pineapple chunk.',
+    ingredients: [
+      { name: 'Rhum Agricole', quantity: '45', unit: 'ml' },
+      { name: 'Aged Rum', quantity: '15', unit: 'ml' },
+      { name: 'Falernum', quantity: '7.5', unit: 'ml' },
+      { name: 'Allspice Dram', quantity: '7.5', unit: 'ml' },
+      { name: 'Lime Juice', quantity: '15', unit: 'ml' },
+      { name: 'Orange Juice', quantity: '15', unit: 'ml' },
+      { name: 'Honey Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Angostura Bitters', quantity: '2', unit: 'dashes' }
+    ]
+  },
+  {
+    id: 118,
+    name: 'Ve.N.To',
+    description: 'An elegant modern Italian sour from Venice. Smooth white grappa is shaken with lemon, chamomile honey and a delicate floral cordial.',
+    emoji: '🍋',
+    image_url: require('../../assets/icons/ven-to.png'),
+    is_alcoholic: true,
+    base_spirit: 'Grappa',
+    preparation_time: 4,
+    steps: '1. Pour all ingredients into a shaker.\n2. Shake vigorously with ice.\n3. Strain into a chilled small tumbler glass filled with ice.\n4. Garnish with lemon zest and white grapes.',
+    ingredients: [
+      { name: 'Grappa', quantity: '45', unit: 'ml' },
+      { name: 'Lemon Juice', quantity: '22.5', unit: 'ml' },
+      { name: 'Chamomile Honey Syrup', quantity: '15', unit: 'ml' },
+      { name: 'Chamomile Cordial', quantity: '15', unit: 'ml' },
+      { name: 'Egg White', quantity: '15', unit: 'ml' }
+    ]
+  },
 ];
+
 export default COCKTAILS;

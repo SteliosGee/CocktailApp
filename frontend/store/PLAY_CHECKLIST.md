@@ -1,10 +1,11 @@
 # Publishing MixLab to Google Play
 
-Status as of **15 December 2026**: **LIVE on Google Play production.**
+Status as of **17 December 2026**: **v7 is live on Google Play production; v1.1.0 (8) has been submitted and is in review.**
 Production access was granted on 15 Dec 2026; the v7 release was promoted from
 Closed testing -> Alpha to Production, submitted for review, approved and
 published the same day. Production track shows "Active - Latest release:
-MixLab 1.0.0 (7), 178 countries/regions". Store page:
+MixLab 1.0.0 (7), 178 countries/regions". On 17 Dec 2026, MixLab 1.1.0 (8) was
+built, uploaded to the Production track and sent for review. Store page:
 https://play.google.com/store/apps/details?id=com.steliosgee.cocktailapp
 
 ## Account and app
@@ -162,3 +163,22 @@ own production-access application. Options considered 15 Dec 2026:
 - Automated `eas submit` needs a Play Developer API service account. Everything
   above was done through the Play Console web UI instead.
 - The v7 bundle predates no functional changes - only the app label changed.
+
+## Version 1.1.0 (versionCode 8) - submitted 17 Dec 2026
+
+| | |
+|---|---|
+| Version | **1.1.0** |
+| Version code | **8** |
+| Release name | `MixLab 1.1.0 (8)` |
+| Track | Production (100 % rollout, 178 countries/regions) |
+| Status | **In review** (submitted 17 Dec 2026) |
+| Build | https://expo.dev/accounts/stelios_gee/projects/cocktail-app/builds/acb4c2a5-ff8b-432f-a219-a770d3f12746 |
+| Artifact | https://expo.dev/artifacts/eas/EVh5-oYPb1EIIkR6P67M4YepFxiXpCdz81LYLJH5tQ8.aab |
+| Local copy | `C:\Users\steli\AppData\Local\Temp\opencode\mixlab-1.1.0.aab` (62.6 MB) |
+| SHA-256 | `3E0FE90063602F1F4495D80C996E07B5AE64F204026D8C671DBFC4F36A8EEDE9` |
+| Changes | Custom cocktail builder ("Your creations"), branded image/text sharing, refreshed recipe detail, ml/oz fractional conversions, new splash screen |
+
+Uploaded via the Play Console web UI. Quick checks passed and the changes moved
+from "Changes in review" to Google review. Once approved, verify the Production
+track shows `MixLab 1.1.0 (8)` live at 100 % rollout.
